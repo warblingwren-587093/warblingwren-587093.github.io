@@ -1660,7 +1660,7 @@
 .theory .theory-sound-zone-danger { fill: #f8bbbb; }
 .theory .theory-sound-zone-text { fill: var(--theory-ink); font-size: 9.5px; font-weight: 700; }
 .theory .theory-sound-mode-fill { fill: var(--theory-sound); fill-opacity: 0.12; stroke: none; }
-.theory .theory-sound-string { stroke: var(--theory-ink-soft); stroke-width: 1.2; }
+.theory .theory-sound-string { fill: none; stroke: var(--theory-ink-soft); stroke-width: 1.2; }
 .theory .theory-sound-string-thick { stroke: var(--theory-ink); stroke-width: 2.4; }
 .theory .theory-sound-bridge { fill: var(--theory-ink); }
 .theory .theory-sound-node { fill: #ffffff; stroke: var(--theory-ink); stroke-width: 1.4; }
@@ -1725,6 +1725,79 @@
 .theory .theory-sound-k5 { --theory-sound: var(--theory-sound-5); }
 .theory .theory-sound { min-width: 520px; }   /* sound plots scroll sideways on a phone rather than shrinking past legibility */
 .theory .theory-chain { background: var(--theory-staff-bg); }
+
+/* waveform anatomy, ADSR stages, decibel labels, piano action and grand piano drawings */
+.theory .theory-sound-peak { stroke: var(--theory-sound-3); stroke-width: 1.4; stroke-dasharray: 6 4; }
+.theory .theory-sound-amp .theory-sound-arrow-line { stroke: var(--theory-sound-3); stroke-width: 1.8; }
+.theory .theory-sound-amp .theory-sound-arrow-head { fill: var(--theory-sound-3); }
+.theory .theory-sound-amp-text { fill: var(--theory-sound-3); }
+.theory .theory-sound-mark-label { fill: var(--theory-ink); font-size: 12px; font-weight: 700; text-anchor: middle; }
+.theory .theory-sound-hash { stroke: var(--theory-ink); stroke-width: 2; }
+.theory .theory-sound-hash-half { stroke: var(--theory-ink-soft); stroke-width: 1.2; }
+.theory .theory-sound-cycle { stroke: var(--theory-sound-2); stroke-width: 1.6; }
+.theory .theory-sound-stage-1 { --theory-stage: var(--theory-sound-3); }
+.theory .theory-sound-stage-2 { --theory-stage: var(--theory-sound-5); }
+.theory .theory-sound-stage-3 { --theory-stage: var(--theory-sound-4); }
+.theory .theory-sound-stage-4 { --theory-stage: var(--theory-sound-2); }
+.theory .theory-sound-stage { fill: var(--theory-stage); fill-opacity: 0.12; }
+.theory .theory-sound-stage-label { fill: var(--theory-stage); font-size: 11.5px; font-weight: 800; text-anchor: middle; }
+.theory .theory-sound-db-label { fill: var(--theory-ink); font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+.theory .theory-sound-part { fill: #e2c48e; stroke: #8d6e3f; stroke-width: 1; }        /* action wood */
+.theory .theory-sound-rail { fill: #a1887f; stroke: #6d4c41; stroke-width: 1; }
+.theory .theory-sound-felt { fill: #d26c6c; stroke: #9a3f3f; stroke-width: 0.8; }
+.theory .theory-sound-felt-head { fill: #f3efd2; stroke: #8d6e3f; stroke-width: 1.2; }
+.theory .theory-sound-metal { fill: #b0bec5; stroke: #607d8b; stroke-width: 1; }
+.theory .theory-sound-keytop { fill: #ffffff; stroke: var(--theory-ink-soft); stroke-width: 1; }
+.theory .theory-sound-shank-wood { fill: #d9b46f; stroke: #8d6e3f; stroke-width: 1; }
+.theory .theory-sound-wire-steel { stroke: #78909c; stroke-width: 2; }
+.theory .theory-sound-spring { fill: none; stroke: #b87333; stroke-width: 1.6; }
+.theory .theory-sound-pivot-dot { fill: #ffffff; stroke: var(--theory-ink); stroke-width: 1.2; }
+.theory .theory-sound-rim { fill: #263238; }
+.theory .theory-sound-soundboard { fill: #e9cf9c; }
+.theory .theory-sound-piano-string { stroke: #8a8f94; stroke-width: 0.8; }
+.theory .theory-sound-piano-bass { stroke: #b87333; stroke-width: 1.6; }
+.theory .theory-sound-piano-bridge { fill: none; stroke: #6d4c41; stroke-width: 3.2; stroke-linecap: round; }
+.theory .theory-sound-strut { stroke: #c9a227; stroke-width: 5; stroke-linecap: round; stroke-opacity: 0.85; }   /* the gold iron plate */
+.theory .theory-sound-plate-bar { fill: #c9a227; }
+.theory .theory-sound-pin { fill: #455a64; }
+.theory .theory-sound-dampers { fill: #3e2723; }
+.theory .theory-sound-keybed { fill: #212121; }
+.theory .theory-sound-wkey { fill: #ffffff; stroke: #9e9e9e; stroke-width: 0.5; }
+.theory .theory-sound-bkey { fill: #111111; }
+.theory .theory-sound-leader { fill: none; stroke: var(--theory-ink-soft); stroke-width: 1; }
+.theory .theory-sound-leader-dot { fill: var(--theory-ink); }
+
+/* guitars: acoustic front, cut-away section, electric front */
+.theory .theory-sound-fretboard { fill: #3e2a22; }
+.theory .theory-sound-fret { stroke: #cfd8dc; stroke-width: 1.4; }
+.theory .theory-sound-inlay { fill: #f5f0e6; }
+.theory .theory-sound-nut { fill: #f5f0e6; stroke: #9e9e9e; stroke-width: 0.6; }
+.theory .theory-sound-headstock { fill: #5d4037; stroke: #3e2723; stroke-width: 1; }
+.theory .theory-sound-tuner-shaft { fill: #90a4ae; }
+.theory .theory-sound-tuner { fill: #cfd8dc; stroke: #607d8b; stroke-width: 1; }
+.theory .theory-sound-post { fill: #b0bec5; stroke: #455a64; stroke-width: 0.8; }
+.theory .theory-sound-gstring { stroke: #9e9e9e; stroke-width: 0.9; fill: none; }
+.theory .theory-sound-pickguard { fill: #4e342e; fill-opacity: 0.85; }
+.theory .theory-sound-rosette { fill: none; stroke: #6d4c41; stroke-width: 4; stroke-dasharray: 2 2; }
+.theory .theory-sound-bridge-wood { fill: #4e342e; }
+.theory .theory-sound-saddle { fill: #f5f0e6; stroke: #9e9e9e; stroke-width: 0.6; }
+.theory .theory-sound-bridge-pin { fill: #f5f0e6; stroke: #6d4c41; stroke-width: 0.8; }
+.theory .theory-sound-guitar-air { fill: var(--theory-sound-1); fill-opacity: 0.12; }
+.theory .theory-sound-block { fill: #a1887f; }
+.theory .theory-sound-flex { fill: none; stroke: var(--theory-sound-1); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.theory .theory-sound-top-plate { fill: #e8c99a; stroke: #8d6e63; stroke-width: 0.8; }
+.theory .theory-sound-brace { fill: #c8a77a; stroke: #8d6e63; stroke-width: 0.6; }
+.theory .theory-sound-ebody { fill: #b23a3a; stroke: #7f2525; stroke-width: 2; }
+.theory .theory-sound-pickguard-e { fill: #f5f0e6; stroke: #bdbdbd; stroke-width: 1; }
+.theory .theory-sound-pickup-cover { fill: #212121; }
+.theory .theory-sound-pole-dot { fill: #b0bec5; }
+.theory .theory-sound-bridge-plate { fill: #b0bec5; stroke: #607d8b; stroke-width: 1; }
+.theory .theory-sound-e-saddle { fill: #78909c; }
+.theory .theory-sound-switch { stroke: #424242; stroke-width: 3; stroke-linecap: round; }
+.theory .theory-sound-knob { fill: #424242; stroke: #212121; stroke-width: 1; }
+.theory .theory-sound-magfield { fill: none; stroke: var(--theory-sound-2); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.theory .theory-sound-jack { fill: #b0bec5; stroke: #455a64; stroke-width: 2; }
+
 
 @media (max-width: 991.98px) {
   .theory .theory-routine-bar { flex-direction: column; }   /* routine blocks stack: no narrow text columns */
