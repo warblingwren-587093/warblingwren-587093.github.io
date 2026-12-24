@@ -437,6 +437,14 @@ img:not(.header img) {
   --ww-o8-500-fg: #ffffff;
   --ww-o8-700-fg: #ffffff;
   --ww-o8-900-fg: #ffffff;
+
+  /* staff notation (build_reference_site.py Staff): a soft accent page, lavender lines, cyan clefs */
+  --ww-staff-bg: #f4fbfc;     /* accent 50 */
+  --ww-staff-line: #b9c3e8;   /* indigo 100-200 */
+  --ww-staff-bar: #9fa8da;    /* indigo 200 */
+  --ww-staff-ink: #00838f;    /* cyan 800: clefs, key signature, accidentals */
+  --ww-staff-halo: #ffffff;   /* the ring round each note head */
+  --ww-staff-border: #d5dae1;
 }
 
 /*
@@ -647,6 +655,52 @@ img:not(.header img) {
 .ww-role-2 { --ww-dot: var(--ww-r2); --ww-dot-fg: var(--ww-r2-fg); }
 .ww-role-3 { --ww-dot: var(--ww-r3); --ww-dot-fg: var(--ww-r3-fg); }
 
+/* staff notation: chords as whole notes (build_reference_site.py Staff); note heads take the octave and role colours */
+.ww-staff-figure {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--ww-staff-border);
+  border-radius: 12px;
+  background: var(--ww-staff-bg);
+  text-align: left;
+}
+.ww-staff {
+  display: block;
+  max-width: 100%;     /* the svg's width attribute is its natural size: shrink to fit, never stretch */
+  height: auto;
+  overflow: visible;
+}
+.ww-staff-line { stroke: var(--ww-staff-line); stroke-width: 1.2; }
+.ww-staff-ledger { stroke: var(--ww-staff-bar); stroke-width: 1.6; stroke-linecap: round; }
+.ww-staff-barline, .ww-staff-system { stroke: var(--ww-staff-bar); stroke-width: 1.4; }
+.ww-staff-barline-end { stroke: var(--ww-staff-bar); stroke-width: 4; }
+.ww-staff-clef, .ww-staff-signature, .ww-staff-accidental { fill: var(--ww-staff-ink); }
+.ww-staff-note-head {
+  fill: var(--ww-dot);
+  stroke: var(--ww-staff-halo);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 1px 1.5px rgba(48, 48, 48, 0.28));
+}
+.ww-staff-note.ww-root .ww-staff-note-head { stroke: var(--ws-ink); stroke-width: 1.8; }
+.ww-staff-note-label {
+  fill: var(--ww-dot-fg);
+  font-size: 7px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.ww-staff-voice {
+  stroke: var(--ww-dot);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 5;
+  opacity: 0.75;
+}
+.ww-staff-label { fill: var(--ww-dot); font-size: 13px; font-weight: 800; text-anchor: middle; }
+.ww-staff-caption { margin-top: 8px; font-size: 0.95rem; color: var(--ws-ink-soft); }
+.ww-staff-title { display: block; font-weight: 700; color: var(--ws-ink); }
+
 /*
  * **************************************************************** REFERENCE MENU (_includes/reference_menu.html)
  * Links to every chord reference page, under the content of every page.
@@ -773,6 +827,655 @@ img:not(.header img) {
 .ref-menu-link:hover { color: var(--ww-link); text-decoration: underline; }
 .ref-menu-link:focus-visible { box-shadow: 0 0 0 3px var(--ref-focus); }
 
+/*
+ * **************************************************************** SHARE (button + modal, www/js/share.js)
+ * Builds on Bootstrap 4.6 .modal / .modal-backdrop / .modal-dialog (CSS only; no Bootstrap JS needed).
+ * SYNC: --ws-css-version = CSS_VERSION in share.js, bump together.
+*/
+:root {
+  --ws-css-version: 1;
+  --ws-ok: #2e7d32;
+  --ws-ok-bg: #e8f5e9;
+  --ws-veil: rgba(24, 26, 30, 0.55);
+  --ws-radius: 18px;
+  --ws-shadow: 0 24px 64px rgba(16, 18, 22, 0.28), 0 2px 8px rgba(16, 18, 22, 0.12);
+  --ws-qr-max: 260px;
+}
+
+.ws-bar {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.ws-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--ws-hit);
+  padding: 0 26px;
+  border: 1.5px solid var(--ws-ink);
+  border-radius: 999px;
+  background: var(--ws-paper);
+  color: var(--ws-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+.ws-button:hover { background: var(--ws-ink); color: var(--ws-paper); }
+.ws-button:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ws-focus); }
+
+.ws-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- modal ------------------------------------------------------------------------ */
+.ws-backdrop { background: var(--ws-veil); }
+.ws-backdrop.show { opacity: 1; }
+.ws-modal { touch-action: manipulation; }
+.ws-dialog { max-width: 400px; }
+.ws-content {
+  border: 0;
+  border-radius: var(--ws-radius);
+  background: var(--ws-paper);
+  box-shadow: var(--ws-shadow);
+  overflow: hidden;
+  text-align: left;
+}
+.ws-modal.fade .ws-dialog { transform: translateY(16px) scale(0.97); transition: transform 0.2s ease-out; }
+.ws-modal.show .ws-dialog { transform: none; }
+
+.ws-header {
+  align-items: flex-start;
+  padding: 20px 16px 4px 24px;
+  border-bottom: 0;
+}
+.ws-heads { min-width: 0; padding-top: 6px; }
+.ws-title {
+  margin: 0;
+  font-family: var(--brand-font, inherit);   /* www.css wordmark font */
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ws-ink);
+}
+.ws-summary {
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ws-ink-soft);
+  overflow-wrap: anywhere;
+}
+.ws-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ws-hit);
+  height: var(--ws-hit);
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ws-ink-soft);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ws-close:hover { background: var(--ws-field); color: var(--ws-ink); }
+.ws-close:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ws-focus); }
+.ws-close .ws-icon { width: 20px; height: 20px; }
+
+.ws-body { padding: 12px 24px 24px; }
+
+.ws-qr {
+  margin: 0 auto 20px;
+  text-align: center;
+}
+.ws-qr .qr-svg {
+  display: block;
+  width: 100%;
+  max-width: var(--ws-qr-max);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--ws-line);
+}
+.ws-qr-caption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ws-ink-soft);
+}
+
+/* link + copy: one rounded field with the button inside its right end */
+.ws-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--ws-line);
+  border-radius: 14px;
+  background: var(--ws-field);
+}
+.ws-input.form-control {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--ws-hit);
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ws-ink);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  box-shadow: none;
+}
+.ws-input.form-control:focus { background: transparent; box-shadow: none; }
+.ws-link:focus-within { border-color: var(--ws-ink-soft); }
+.ws-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 120px;
+  height: var(--ws-hit);
+  padding: 0 16px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--ws-ink);
+  color: var(--ws-paper);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ws-copy:hover { background: #000; }
+.ws-copy:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ws-focus); }
+.ws-copy.is-copied { background: var(--ws-ok-bg); color: var(--ws-ok); }
+
+.ws-status {
+  min-height: 20px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ws-ink-soft);
+  text-align: center;
+}
+
+/*
+ * **************************************************************** STATIC HOME PAGE (no JavaScript)
+ * The C major page on the home page is plain HTML. These classes supply the values piano.js, piano-chords.js,
+ * guitar.js and guitar-chords.js write as inline custom properties at runtime: key positions and octave colours.
+ * Colours: --ww-oN-* above. Also: the no-script message (#no-script).
+*/
+:root {
+  --ns-bg: #fff8e1;               /* Material Amber 50 */
+  --ns-border: #ffb300;           /* Material Amber 600 */
+  --ns-muted: #5f5f66;
+}
+
+/* the drawings' presentation, which the modules set as SVG attributes */
+.ww-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ww-static .ww-o0 { --pk-oct: var(--ww-o0-100); --pk-oct-accent: var(--ww-o0-300); --pk-chord: var(--ww-o0-700); --mk-oct: var(--ww-o0-100); --mk-oct-accent: var(--ww-o0-300); --mk-chord: var(--ww-o0-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o0-100); --ww-r0: var(--ww-o0-900); --ww-r0-fg: var(--ww-o0-900-fg); --ww-r1: var(--ww-o0-700); --ww-r1-fg: var(--ww-o0-700-fg); --ww-r2: var(--ww-o0-500); --ww-r2-fg: var(--ww-o0-500-fg); --ww-r3: var(--ww-o0-300); --ww-r3-fg: var(--ww-o0-300-fg); }
+.ww-static .ww-o1 { --pk-oct: var(--ww-o1-100); --pk-oct-accent: var(--ww-o1-300); --pk-chord: var(--ww-o1-700); --mk-oct: var(--ww-o1-100); --mk-oct-accent: var(--ww-o1-300); --mk-chord: var(--ww-o1-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o1-100); --ww-r0: var(--ww-o1-900); --ww-r0-fg: var(--ww-o1-900-fg); --ww-r1: var(--ww-o1-700); --ww-r1-fg: var(--ww-o1-700-fg); --ww-r2: var(--ww-o1-500); --ww-r2-fg: var(--ww-o1-500-fg); --ww-r3: var(--ww-o1-300); --ww-r3-fg: var(--ww-o1-300-fg); }
+.ww-static .ww-o2 { --pk-oct: var(--ww-o2-100); --pk-oct-accent: var(--ww-o2-300); --pk-chord: var(--ww-o2-700); --mk-oct: var(--ww-o2-100); --mk-oct-accent: var(--ww-o2-300); --mk-chord: var(--ww-o2-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o2-100); --ww-r0: var(--ww-o2-900); --ww-r0-fg: var(--ww-o2-900-fg); --ww-r1: var(--ww-o2-700); --ww-r1-fg: var(--ww-o2-700-fg); --ww-r2: var(--ww-o2-500); --ww-r2-fg: var(--ww-o2-500-fg); --ww-r3: var(--ww-o2-300); --ww-r3-fg: var(--ww-o2-300-fg); }
+.ww-static .ww-o3 { --pk-oct: var(--ww-o3-100); --pk-oct-accent: var(--ww-o3-300); --pk-chord: var(--ww-o3-700); --mk-oct: var(--ww-o3-100); --mk-oct-accent: var(--ww-o3-300); --mk-chord: var(--ww-o3-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o3-100); --ww-r0: var(--ww-o3-900); --ww-r0-fg: var(--ww-o3-900-fg); --ww-r1: var(--ww-o3-700); --ww-r1-fg: var(--ww-o3-700-fg); --ww-r2: var(--ww-o3-500); --ww-r2-fg: var(--ww-o3-500-fg); --ww-r3: var(--ww-o3-300); --ww-r3-fg: var(--ww-o3-300-fg); }
+.ww-static .ww-o4 { --pk-oct: var(--ww-o4-100); --pk-oct-accent: var(--ww-o4-300); --pk-chord: var(--ww-o4-700); --mk-oct: var(--ww-o4-100); --mk-oct-accent: var(--ww-o4-300); --mk-chord: var(--ww-o4-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o4-100); --ww-r0: var(--ww-o4-900); --ww-r0-fg: var(--ww-o4-900-fg); --ww-r1: var(--ww-o4-700); --ww-r1-fg: var(--ww-o4-700-fg); --ww-r2: var(--ww-o4-500); --ww-r2-fg: var(--ww-o4-500-fg); --ww-r3: var(--ww-o4-300); --ww-r3-fg: var(--ww-o4-300-fg); }
+.ww-static .ww-o5 { --pk-oct: var(--ww-o5-100); --pk-oct-accent: var(--ww-o5-300); --pk-chord: var(--ww-o5-700); --mk-oct: var(--ww-o5-100); --mk-oct-accent: var(--ww-o5-300); --mk-chord: var(--ww-o5-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o5-100); --ww-r0: var(--ww-o5-900); --ww-r0-fg: var(--ww-o5-900-fg); --ww-r1: var(--ww-o5-700); --ww-r1-fg: var(--ww-o5-700-fg); --ww-r2: var(--ww-o5-500); --ww-r2-fg: var(--ww-o5-500-fg); --ww-r3: var(--ww-o5-300); --ww-r3-fg: var(--ww-o5-300-fg); }
+.ww-static .ww-o6 { --pk-oct: var(--ww-o6-100); --pk-oct-accent: var(--ww-o6-300); --pk-chord: var(--ww-o6-700); --mk-oct: var(--ww-o6-100); --mk-oct-accent: var(--ww-o6-300); --mk-chord: var(--ww-o6-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o6-100); --ww-r0: var(--ww-o6-900); --ww-r0-fg: var(--ww-o6-900-fg); --ww-r1: var(--ww-o6-700); --ww-r1-fg: var(--ww-o6-700-fg); --ww-r2: var(--ww-o6-500); --ww-r2-fg: var(--ww-o6-500-fg); --ww-r3: var(--ww-o6-300); --ww-r3-fg: var(--ww-o6-300-fg); }
+.ww-static .ww-o7 { --pk-oct: var(--ww-o7-100); --pk-oct-accent: var(--ww-o7-300); --pk-chord: var(--ww-o7-700); --mk-oct: var(--ww-o7-100); --mk-oct-accent: var(--ww-o7-300); --mk-chord: var(--ww-o7-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o7-100); --ww-r0: var(--ww-o7-900); --ww-r0-fg: var(--ww-o7-900-fg); --ww-r1: var(--ww-o7-700); --ww-r1-fg: var(--ww-o7-700-fg); --ww-r2: var(--ww-o7-500); --ww-r2-fg: var(--ww-o7-500-fg); --ww-r3: var(--ww-o7-300); --ww-r3-fg: var(--ww-o7-300-fg); }
+.ww-static .ww-o8 { --pk-oct: var(--ww-o8-100); --pk-oct-accent: var(--ww-o8-300); --pk-chord: var(--ww-o8-700); --mk-oct: var(--ww-o8-100); --mk-oct-accent: var(--ww-o8-300); --mk-chord: var(--ww-o8-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o8-100); --ww-r0: var(--ww-o8-900); --ww-r0-fg: var(--ww-o8-900-fg); --ww-r1: var(--ww-o8-700); --ww-r1-fg: var(--ww-o8-700-fg); --ww-r2: var(--ww-o8-500); --ww-r2-fg: var(--ww-o8-500-fg); --ww-r3: var(--ww-o8-300); --ww-r3-fg: var(--ww-o8-300-fg); }
+.ww-static .ww-r0 { --cd-circle-bg: var(--ww-r0); --cd-circle-fg: var(--ww-r0-fg); --cd-dot-bg: var(--ww-r0); --cd-dot-fg: var(--ww-r0-fg); --pk-mark-bg: var(--ww-r0); --pk-mark-fg: var(--ww-r0-fg); --pk-badge-bg: var(--ww-r0); --pk-badge-fg: var(--ww-r0-fg); --mk-mark-bg: var(--ww-r0); --gf-dot-bg: var(--ww-r0); --gf-dot-fg: var(--ww-r0-fg); --gd-dot-bg: var(--ww-r0); --gd-dot-fg: var(--ww-r0-fg); }
+.ww-static .ww-r1 { --cd-circle-bg: var(--ww-r1); --cd-circle-fg: var(--ww-r1-fg); --cd-dot-bg: var(--ww-r1); --cd-dot-fg: var(--ww-r1-fg); --pk-mark-bg: var(--ww-r1); --pk-mark-fg: var(--ww-r1-fg); --pk-badge-bg: var(--ww-r1); --pk-badge-fg: var(--ww-r1-fg); --mk-mark-bg: var(--ww-r1); --gf-dot-bg: var(--ww-r1); --gf-dot-fg: var(--ww-r1-fg); --gd-dot-bg: var(--ww-r1); --gd-dot-fg: var(--ww-r1-fg); }
+.ww-static .ww-r2 { --cd-circle-bg: var(--ww-r2); --cd-circle-fg: var(--ww-r2-fg); --cd-dot-bg: var(--ww-r2); --cd-dot-fg: var(--ww-r2-fg); --pk-mark-bg: var(--ww-r2); --pk-mark-fg: var(--ww-r2-fg); --pk-badge-bg: var(--ww-r2); --pk-badge-fg: var(--ww-r2-fg); --mk-mark-bg: var(--ww-r2); --gf-dot-bg: var(--ww-r2); --gf-dot-fg: var(--ww-r2-fg); --gd-dot-bg: var(--ww-r2); --gd-dot-fg: var(--ww-r2-fg); }
+.ww-static .ww-r3 { --cd-circle-bg: var(--ww-r3); --cd-circle-fg: var(--ww-r3-fg); --cd-dot-bg: var(--ww-r3); --cd-dot-fg: var(--ww-r3-fg); --pk-mark-bg: var(--ww-r3); --pk-mark-fg: var(--ww-r3-fg); --pk-badge-bg: var(--ww-r3); --pk-badge-fg: var(--ww-r3-fg); --mk-mark-bg: var(--ww-r3); --gf-dot-bg: var(--ww-r3); --gf-dot-fg: var(--ww-r3-fg); --gd-dot-bg: var(--ww-r3); --gd-dot-fg: var(--ww-r3-fg); }
+
+/* key geometry: white keys in a board, black-key position, badge centre (half key widths) */
+.ww-pkw-52 { --pk-white-count: 52; }
+.ww-pkw-15 { --pk-white-count: 15; }
+.ww-mkw-7 { --mk-white-count: 7; }
+.ww-pkp-1 { --pk-pos: 1; }
+.ww-pkp-2 { --pk-pos: 2; }
+.ww-pkp-3 { --pk-pos: 3; }
+.ww-pkp-4 { --pk-pos: 4; }
+.ww-pkp-5 { --pk-pos: 5; }
+.ww-pkp-6 { --pk-pos: 6; }
+.ww-pkp-7 { --pk-pos: 7; }
+.ww-pkp-8 { --pk-pos: 8; }
+.ww-pkp-9 { --pk-pos: 9; }
+.ww-pkp-10 { --pk-pos: 10; }
+.ww-pkp-11 { --pk-pos: 11; }
+.ww-pkp-12 { --pk-pos: 12; }
+.ww-pkp-13 { --pk-pos: 13; }
+.ww-pkp-14 { --pk-pos: 14; }
+.ww-pkp-15 { --pk-pos: 15; }
+.ww-pkp-16 { --pk-pos: 16; }
+.ww-pkp-17 { --pk-pos: 17; }
+.ww-pkp-18 { --pk-pos: 18; }
+.ww-pkp-19 { --pk-pos: 19; }
+.ww-pkp-20 { --pk-pos: 20; }
+.ww-pkp-21 { --pk-pos: 21; }
+.ww-pkp-22 { --pk-pos: 22; }
+.ww-pkp-23 { --pk-pos: 23; }
+.ww-pkp-24 { --pk-pos: 24; }
+.ww-pkp-25 { --pk-pos: 25; }
+.ww-pkp-26 { --pk-pos: 26; }
+.ww-pkp-27 { --pk-pos: 27; }
+.ww-pkp-28 { --pk-pos: 28; }
+.ww-pkp-29 { --pk-pos: 29; }
+.ww-pkp-30 { --pk-pos: 30; }
+.ww-pkp-31 { --pk-pos: 31; }
+.ww-pkp-32 { --pk-pos: 32; }
+.ww-pkp-33 { --pk-pos: 33; }
+.ww-pkp-34 { --pk-pos: 34; }
+.ww-pkp-35 { --pk-pos: 35; }
+.ww-pkp-36 { --pk-pos: 36; }
+.ww-pkp-37 { --pk-pos: 37; }
+.ww-pkp-38 { --pk-pos: 38; }
+.ww-pkp-39 { --pk-pos: 39; }
+.ww-pkp-40 { --pk-pos: 40; }
+.ww-pkp-41 { --pk-pos: 41; }
+.ww-pkp-42 { --pk-pos: 42; }
+.ww-pkp-43 { --pk-pos: 43; }
+.ww-pkp-44 { --pk-pos: 44; }
+.ww-pkp-45 { --pk-pos: 45; }
+.ww-pkp-46 { --pk-pos: 46; }
+.ww-pkp-47 { --pk-pos: 47; }
+.ww-pkp-48 { --pk-pos: 48; }
+.ww-pkp-49 { --pk-pos: 49; }
+.ww-pkp-50 { --pk-pos: 50; }
+.ww-pkp-51 { --pk-pos: 51; }
+.ww-pkp-52 { --pk-pos: 52; }
+.ww-pkc-1 { --pk-center: 0.5; }
+.ww-pkc-2 { --pk-center: 1; }
+.ww-pkc-3 { --pk-center: 1.5; }
+.ww-pkc-4 { --pk-center: 2; }
+.ww-pkc-5 { --pk-center: 2.5; }
+.ww-pkc-6 { --pk-center: 3; }
+.ww-pkc-7 { --pk-center: 3.5; }
+.ww-pkc-8 { --pk-center: 4; }
+.ww-pkc-9 { --pk-center: 4.5; }
+.ww-pkc-10 { --pk-center: 5; }
+.ww-pkc-11 { --pk-center: 5.5; }
+.ww-pkc-12 { --pk-center: 6; }
+.ww-pkc-13 { --pk-center: 6.5; }
+.ww-pkc-14 { --pk-center: 7; }
+.ww-pkc-15 { --pk-center: 7.5; }
+.ww-pkc-16 { --pk-center: 8; }
+.ww-pkc-17 { --pk-center: 8.5; }
+.ww-pkc-18 { --pk-center: 9; }
+.ww-pkc-19 { --pk-center: 9.5; }
+.ww-pkc-20 { --pk-center: 10; }
+.ww-pkc-21 { --pk-center: 10.5; }
+.ww-pkc-22 { --pk-center: 11; }
+.ww-pkc-23 { --pk-center: 11.5; }
+.ww-pkc-24 { --pk-center: 12; }
+.ww-pkc-25 { --pk-center: 12.5; }
+.ww-pkc-26 { --pk-center: 13; }
+.ww-pkc-27 { --pk-center: 13.5; }
+.ww-pkc-28 { --pk-center: 14; }
+.ww-pkc-29 { --pk-center: 14.5; }
+.ww-pkc-30 { --pk-center: 15; }
+.ww-pkc-31 { --pk-center: 15.5; }
+.ww-pkc-32 { --pk-center: 16; }
+.ww-pkc-33 { --pk-center: 16.5; }
+.ww-pkc-34 { --pk-center: 17; }
+.ww-pkc-35 { --pk-center: 17.5; }
+.ww-pkc-36 { --pk-center: 18; }
+.ww-pkc-37 { --pk-center: 18.5; }
+.ww-pkc-38 { --pk-center: 19; }
+.ww-pkc-39 { --pk-center: 19.5; }
+.ww-pkc-40 { --pk-center: 20; }
+.ww-pkc-41 { --pk-center: 20.5; }
+.ww-pkc-42 { --pk-center: 21; }
+.ww-pkc-43 { --pk-center: 21.5; }
+.ww-pkc-44 { --pk-center: 22; }
+.ww-pkc-45 { --pk-center: 22.5; }
+.ww-pkc-46 { --pk-center: 23; }
+.ww-pkc-47 { --pk-center: 23.5; }
+.ww-pkc-48 { --pk-center: 24; }
+.ww-pkc-49 { --pk-center: 24.5; }
+.ww-pkc-50 { --pk-center: 25; }
+.ww-pkc-51 { --pk-center: 25.5; }
+.ww-pkc-52 { --pk-center: 26; }
+.ww-pkc-53 { --pk-center: 26.5; }
+.ww-pkc-54 { --pk-center: 27; }
+.ww-pkc-55 { --pk-center: 27.5; }
+.ww-pkc-56 { --pk-center: 28; }
+.ww-pkc-57 { --pk-center: 28.5; }
+.ww-pkc-58 { --pk-center: 29; }
+.ww-pkc-59 { --pk-center: 29.5; }
+.ww-pkc-60 { --pk-center: 30; }
+.ww-pkc-61 { --pk-center: 30.5; }
+.ww-pkc-62 { --pk-center: 31; }
+.ww-pkc-63 { --pk-center: 31.5; }
+.ww-pkc-64 { --pk-center: 32; }
+.ww-pkc-65 { --pk-center: 32.5; }
+.ww-pkc-66 { --pk-center: 33; }
+.ww-pkc-67 { --pk-center: 33.5; }
+.ww-pkc-68 { --pk-center: 34; }
+.ww-pkc-69 { --pk-center: 34.5; }
+.ww-pkc-70 { --pk-center: 35; }
+.ww-pkc-71 { --pk-center: 35.5; }
+.ww-pkc-72 { --pk-center: 36; }
+.ww-pkc-73 { --pk-center: 36.5; }
+.ww-pkc-74 { --pk-center: 37; }
+.ww-pkc-75 { --pk-center: 37.5; }
+.ww-pkc-76 { --pk-center: 38; }
+.ww-pkc-77 { --pk-center: 38.5; }
+.ww-pkc-78 { --pk-center: 39; }
+.ww-pkc-79 { --pk-center: 39.5; }
+.ww-pkc-80 { --pk-center: 40; }
+.ww-pkc-81 { --pk-center: 40.5; }
+.ww-pkc-82 { --pk-center: 41; }
+.ww-pkc-83 { --pk-center: 41.5; }
+.ww-pkc-84 { --pk-center: 42; }
+.ww-pkc-85 { --pk-center: 42.5; }
+.ww-pkc-86 { --pk-center: 43; }
+.ww-pkc-87 { --pk-center: 43.5; }
+.ww-pkc-88 { --pk-center: 44; }
+.ww-pkc-89 { --pk-center: 44.5; }
+.ww-pkc-90 { --pk-center: 45; }
+.ww-pkc-91 { --pk-center: 45.5; }
+.ww-pkc-92 { --pk-center: 46; }
+.ww-pkc-93 { --pk-center: 46.5; }
+.ww-pkc-94 { --pk-center: 47; }
+.ww-pkc-95 { --pk-center: 47.5; }
+.ww-pkc-96 { --pk-center: 48; }
+.ww-pkc-97 { --pk-center: 48.5; }
+.ww-pkc-98 { --pk-center: 49; }
+.ww-pkc-99 { --pk-center: 49.5; }
+.ww-pkc-100 { --pk-center: 50; }
+.ww-pkc-101 { --pk-center: 50.5; }
+.ww-pkc-102 { --pk-center: 51; }
+.ww-pkc-103 { --pk-center: 51.5; }
+.ww-pkc-104 { --pk-center: 52; }
+.ww-mkp-1 { --mk-pos: 1; }
+.ww-mkp-2 { --mk-pos: 2; }
+.ww-mkp-3 { --mk-pos: 3; }
+.ww-mkp-4 { --mk-pos: 4; }
+.ww-mkp-5 { --mk-pos: 5; }
+.ww-mkp-6 { --mk-pos: 6; }
+.ww-mkp-7 { --mk-pos: 7; }
+.ww-static .gf-svg { width: 100%; height: auto; }
+.ww-static .gf-board { fill: url(#ww-gf-wood); }
+.ww-static .gf-grain { filter: url(#ww-gf-grain); }
+.ww-static .ww-gf--full .gf-grain { clip-path: url(#ww-gf-board-full); }
+.ww-static .ww-gf--compact .gf-grain { clip-path: url(#ww-gf-board-compact); }
+.ww-static .gf-inlay { fill: url(#ww-gf-pearl); }
+.ww-static .gf-fret { fill: url(#ww-gf-fret); }
+.ww-static .gf-nut { fill: url(#ww-gf-nut); }
+.ww-static .gf-string, .ww-static .gf-string-shadow, .ww-static .gf-string-hi, .ww-static .gf-winding { fill: none; }
+.ww-static .gf-winding { stroke-dasharray: 0.9 1.1; }
+.ww-static .gf-string.ww-gauge-1, .ww-static .gf-winding.ww-gauge-1 { stroke-width: 1.37; }
+.ww-static .gf-string-shadow.ww-gauge-1 { stroke-width: 1.37; }
+.ww-static .gf-string-hi.ww-gauge-1 { stroke-width: 0.50; }
+.ww-static .gf-string.ww-gauge-2, .ww-static .gf-winding.ww-gauge-2 { stroke-width: 1.53; }
+.ww-static .gf-string-shadow.ww-gauge-2 { stroke-width: 1.53; }
+.ww-static .gf-string-hi.ww-gauge-2 { stroke-width: 0.54; }
+.ww-static .gf-string.ww-gauge-3, .ww-static .gf-winding.ww-gauge-3 { stroke-width: 1.76; }
+.ww-static .gf-string-shadow.ww-gauge-3 { stroke-width: 1.76; }
+.ww-static .gf-string-hi.ww-gauge-3 { stroke-width: 0.62; }
+.ww-static .gf-string.ww-gauge-4, .ww-static .gf-winding.ww-gauge-4 { stroke-width: 2.27; }
+.ww-static .gf-string-shadow.ww-gauge-4 { stroke-width: 2.27; }
+.ww-static .gf-string-hi.ww-gauge-4 { stroke-width: 0.79; }
+.ww-static .gf-string.ww-gauge-5, .ww-static .gf-winding.ww-gauge-5 { stroke-width: 2.83; }
+.ww-static .gf-string-shadow.ww-gauge-5 { stroke-width: 2.83; }
+.ww-static .gf-string-hi.ww-gauge-5 { stroke-width: 0.99; }
+.ww-static .gf-string.ww-gauge-6, .ww-static .gf-winding.ww-gauge-6 { stroke-width: 3.40; }
+.ww-static .gf-string-shadow.ww-gauge-6 { stroke-width: 3.40; }
+.ww-static .gf-string-hi.ww-gauge-6 { stroke-width: 1.19; }
+.ww-static .gf-open-text, .ww-static .gf-num, .ww-static .gf-dot-t { text-anchor: middle; dominant-baseline: central; }
+.ww-static .gf-dot-t { font-size: 12px; }
+.ww-static .gd-dot-c { fill: var(--gd-dot-bg); }
+.ww-static .gd-dot-t { fill: var(--gd-dot-fg); font-size: 9.5px; text-anchor: middle; dominant-baseline: central; }
+.ww-static .gd-dot--open .gd-dot-t { font-size: 8px; }
+.ww-static .gd-mute { text-anchor: middle; dominant-baseline: central; }
+.ww-static .gd-base { text-anchor: end; dominant-baseline: central; }
+#no-script,
+.no-script {
+  flex: 0 0 calc(100% - 30px);
+  max-width: calc(100% - 30px);
+  margin: 15px 15px 25px;
+  padding: 16px 20px 16px 18px;
+  border: 1px solid var(--ns-border);
+  border-left-width: 6px;
+  border-radius: 10px;
+  background: var(--ns-bg);
+  color: var(--ws-ink);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+}
+#no-script > :first-child,
+.no-script > :first-child { margin-top: 0; }
+#no-script > :last-child,
+.no-script > :last-child { margin-bottom: 0; }
+#no-script h2, #no-script h3, #no-script strong,
+.no-script h2, .no-script h3, .no-script strong {
+  color: var(--ws-ink);
+  font-weight: 700;
+}
+#no-script h2, #no-script h3,
+.no-script h2, .no-script h3 { margin: 0 0 6px; font-size: 18px; }
+#no-script p,
+.no-script p { margin: 0 0 6px; }
+#no-script small,
+.no-script small { color: var(--ns-muted); font-size: 14px; }
+#no-script a,
+.no-script a { color: var(--ww-link); font-weight: 600; text-decoration: underline; }
+
+/*
+ * **************************************************************** ABOUT (about/index.html)
+ * One centred reading column. body is centred and weight 100 (proxima-nova Thin): .about resets both for long text.
+*/
+:root {
+  --ab-ink: var(--ws-ink);
+  --ab-ink-soft: var(--ws-ink-soft);
+  --ab-accent: var(--ws-accent);
+  --ab-accent-soft: #e6f4f5;      /* tint of --ws-accent: panels, step numbers */
+  --ab-paper: var(--ws-paper);
+  --ab-line: var(--ws-line);
+  --ab-link: #00796b;             /* teal 700: 5.3:1 on white */
+  --ab-measure: 760px;            /* reading column */
+  --ab-avatar: 160px;
+  --ab-radius: 14px;
+  --ab-shadow: 0 6px 20px rgba(16, 18, 22, 0.12);
+}
+
+.about {
+    max-width: var(--ab-measure);
+    margin: 0 auto 48px;
+    color: var(--ab-ink);
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    text-align: left;
+}
+
+/* intro: round portrait beside the title */
+.about-intro {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 8px 0 32px;
+    border-bottom: 1px solid var(--ab-accent);
+}
+.about-avatar { flex: 0 0 var(--ab-avatar); }
+.about .about-avatar-img {
+    display: block;
+    width: var(--ab-avatar);
+    height: var(--ab-avatar) !important;   /* wins over the page-wide img { height: auto !important } */
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--ab-paper);
+    box-shadow: 0 0 0 2px var(--ab-accent), var(--ab-shadow);
+}
+.about-intro-text { min-width: 0; }
+.about-title {
+    margin: 0 0 8px;
+    font-family: var(--brand-font);
+    font-weight: 400;
+    font-size: 2.75rem;
+    line-height: 1.15;
+}
+.about-lede {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* sections */
+.about-section { padding-top: 40px; }
+.about-heading {
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ab-accent);
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.about-subheading {
+    margin: 28px 0 12px;
+    color: var(--ab-ink-soft);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.about-text { margin: 0 0 16px; }
+.about-text-question { font-weight: 700; }
+.about-emphasis { font-weight: 700; }
+.about-link {
+    color: var(--ab-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.about-link:hover { color: var(--ab-ink); }
+.about-link:focus-visible { border-radius: 4px; box-shadow: 0 0 0 3px var(--ws-focus); }
+
+.about-pullquote {
+    margin: 24px 0 8px;
+    padding: 4px 0 4px 20px;
+    border-left: 4px solid var(--ab-accent);
+    font-family: var(--accent-font);
+    font-size: 1.75rem;
+    line-height: 1.3;
+}
+
+/* what's in a name: a soft panel */
+.about-section-name .about-text:last-child {
+    padding: 16px 20px;
+    border-radius: var(--ab-radius);
+    background: var(--ab-accent-soft);
+}
+
+/* feature lists: an accent bar on each item */
+.about-features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.about-feature {
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--ab-accent);
+    border-radius: 0 10px 10px 0;
+    background: var(--ab-paper);
+    box-shadow: 0 1px 0 var(--ab-line);
+}
+.about-feature-name { font-weight: 700; }
+
+/* numbered steps: round numbers from a CSS counter */
+.about-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: about-step;
+}
+.about-step {
+    position: relative;
+    margin: 0 0 14px;
+    padding-left: 48px;
+    counter-increment: about-step;
+}
+.about-step::before {
+    content: counter(about-step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--ab-accent-soft);
+    border: 1.5px solid var(--ab-accent);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.about-step-name { font-weight: 700; }
+
+/* FAQ */
+.about-faq { margin: 0; }
+.about-faq-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--ab-line);
+}
+.about-faq-item:last-child { border-bottom: 0; }
+.about-question {
+    margin: 0 0 6px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.about-answer { margin: 0 0 8px; }
+.about-answer:last-child { margin-bottom: 0; }
+
+/* closing */
+.about-closing {
+    margin-top: 48px;
+    padding: 32px 24px;
+    border-top: 1px solid var(--ab-accent);
+    border-bottom: 1px solid var(--ab-accent);
+    text-align: center;
+}
+.about-closing-title {
+    margin: 0 0 12px;
+    font-family: var(--brand-font);
+    font-weight: 400;
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+.about-closing-text { margin: 0 auto 12px; max-width: 560px; }
+.about-closing-sign {
+    margin: 0;
+    font-family: var(--accent-font);
+    font-size: 1.5rem;
+}
+
 /* BREAKPOINTS */
 /* Mobile: the header keeps only its 1st column (logo / title); the 2nd and 3rd columns are hidden.
    SYNC POINT: 768px = the app's mobile breakpoint (mobileQuery in dashboard.js / guitar.css / piano.css) */
@@ -783,6 +1486,10 @@ img:not(.header img) {
     .header .top-left { flex: 0 0 100%; max-width: 100%; }
     /* theory menu: one column */
     .ww-theory-menu-list { grid-template-columns: minmax(0, 1fr); }
+    .ws-dialog { margin-left: auto; margin-right: auto; }
+    :root { --ab-avatar: 128px; }
+    .about-intro { flex-direction: column; text-align: center; gap: 20px; }
+    .about-title { font-size: 2.25rem; }
 }
 
 /* Laptop / desktop: header columns sized to their content instead of three equal thirds, so the
@@ -807,11 +1514,30 @@ img:not(.header img) {
        so the logo stays round (height alone left it 90 x 64, an oval). */
     .header .feature-img { width: 64px; height: 64px; max-height: 64px; }
     .header { margin-left: 0; margin-right: 0; }
+    :root { --ws-qr-max: 100%; }
+    .ws-dialog { max-width: none; margin: 12px; }
+    .ws-header { padding: 16px 8px 0 20px; }
+    .ws-title { font-size: 1.75rem; }
+    .ws-body { padding: 8px 20px 20px; }
+    .ws-link { flex-wrap: wrap; }
+    .ws-input.form-control { flex: 1 1 100%; }
+    .ws-copy { flex: 1 1 100%; }
+    #no-script,
+    .no-script { padding: 14px 14px 14px 14px; font-size: 15px; }
+    :root { --ab-avatar: 112px; }
+    .about { font-size: 1rem; }
+    .about-title { font-size: 2rem; }
+    .about-lede { font-size: 1.125rem; }
+    .about-heading { font-size: 1.375rem; }
+    .about-pullquote { font-size: 1.5rem; }
+    .about-closing { padding: 24px 8px; }
+    .about-closing-title { font-size: 2rem; }
 }
 
-/* touch screens: menu links at least 44px tall */
+/* touch screens: menu links at least 44px tall; 16px text in the share link field (phones zoom in on smaller text fields) */
 @media (hover: none) and (pointer: coarse) {
   .ref-menu-link { min-height: 44px; }
+    .ws-input.form-control { font-size: 16px; }
 }
 
 /* menu column lines: no line on the first column of each row (1 per row < 576, 2 from 576, 3 from 768, 6 from 1200) */

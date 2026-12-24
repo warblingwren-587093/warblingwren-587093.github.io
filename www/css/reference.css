@@ -495,6 +495,14 @@
   vertical-align: top;
 }
 
+/* the table's chords on a staff <figure>, with the shared ww-staff-* classes */
+.ref-staff {
+  margin: 10px 0 0;
+  overflow-x: auto;
+}
+.ref-staff .ww-staff { margin: 0 auto; }
+.ref-staff .ww-staff-caption { margin: 4px 0 0; font-size: 0.875rem; text-align: center; }
+
 /* no playable shape <span> */
 .ref-guitar-none {
   color: var(--ref-muted);

@@ -32,7 +32,8 @@ defaults:
       - www/
 
   ##
-  ## Site areas. www.css is on every page; area_css lists the extra files in www/css/ that an area needs.
+  ## Site areas. www.css is on every page and holds the default site content (header, footer, menus, share, About,
+  ## static home page) and the classes that areas share. area_css lists the extra files in www/css/ that an area needs.
   ## Only the interactive page loads the app's JavaScript (site_js).
   ##
   -
@@ -40,13 +41,13 @@ defaults:
       path: "index.html"
     values:
       site_js: /www/js/dashboard.js
-      area_css: [piano, piano-chords, circle-o-5ths, guitar, guitar-chords, share, static]
+      area_css: [piano, piano-chords, circle-o-5ths, guitar, guitar-chords]
   -
     scope:
       path: "_posts"
     values:
       site_js: /www/js/dashboard.js
-      area_css: [piano, piano-chords, circle-o-5ths, guitar, guitar-chords, share, static]
+      area_css: [piano, piano-chords, circle-o-5ths, guitar, guitar-chords]
   -
     scope:
       path: "progressions"
@@ -57,8 +58,3 @@ defaults:
       path: "theory"
     values:
       area_css: [theory]
-  -
-    scope:
-      path: "about"
-    values:
-      area_css: [about]
