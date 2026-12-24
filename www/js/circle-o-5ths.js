@@ -33,15 +33,15 @@ const ACC = { '-2': '𝄫', '-1': '♭', 0: '', 1: '♯', 2: '𝄪' };
 const pcOf = (name) => (LETTER_PC[name[0]] + (ACC_OFFSET[name.slice(1)] ?? 0) + 12) % 12;
 
 // Roman numeral icon classes: one shape and colour per scale degree, as on the theory and reference pages.
-//   'V7' -> 'cp-num cp-num-5 cp-num-upper'   'iiø7' -> 'cp-num cp-num-2 cp-num-lower'   '♭VII' -> '… cp-num-altered'
-// SYNC: build_reference.py Theory.numeral_icon, theory.css .theory-num-*, reference.css .ref-num-*, circle-o-5ths.css .cp-num-*
+//   'V7' -> 'cp-num ww-num-5 ww-num-upper'   'iiø7' -> 'cp-num ww-num-2 ww-num-lower'   '♭VII' -> '… ww-num-altered'
+// SYNC: build_reference_site.py Theory.numeral_icon. Styles: www.css .cp-num, .ww-num-*
 const NUMERAL = /^([♭♯]?)(vii|VII|iii|III|vi|VI|iv|IV|ii|II|v|V|i|I)/;
 const NUMERAL_DEGREE = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7 };
 export function numeralClasses(roman) {
   const m = NUMERAL.exec(String(roman ?? ''));
   if (!m) return '';
-  const classes = ['cp-num', `cp-num-${NUMERAL_DEGREE[m[2].toLowerCase()]}`, `cp-num-${m[2] === m[2].toUpperCase() ? 'upper' : 'lower'}`];
-  if (m[1]) classes.push('cp-num-altered');
+  const classes = ['cp-num', `ww-num-${NUMERAL_DEGREE[m[2].toLowerCase()]}`, `ww-num-${m[2] === m[2].toUpperCase() ? 'upper' : 'lower'}`];
+  if (m[1]) classes.push('ww-num-altered');
   return classes.join(' ');
 }
 

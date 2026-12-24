@@ -13,5 +13,7 @@
             {% include site_footer.html %}
         </div>
     </body>
+    {%- if page.site_js %}
     <script type="module" src="{{ page.site_js }}"></script>
+    {%- endif %}
 </html>

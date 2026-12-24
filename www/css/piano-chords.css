@@ -18,7 +18,6 @@
   --vx-bg: #ECEDF0;              /* "▸ N more" voicing toggle: light grey pill */
   --vx-bg-hover: #DFE1E6;
   --vx-fg: #35383D;
-
   /* chord detail panel */
   --cd-bg: #ffffff;
   --cd-fg: #1d1d1f;
@@ -32,7 +31,6 @@
   --cd-relative-bg: #ffffff;
   --cd-relative-border: #00bcd4; /* Material Cyan 500 */
   --cd-circle: 52px;
-
   /* SYNC: CSS_VERSION in www/js/piano-chords.js — piano-chords.js warns in the console if they differ */
   --cc-css-version: 7;
 }
@@ -408,9 +406,6 @@
    .pk-mark-label. Colours come from piano.js (keyColors / roleColor) as inline custom properties. */
 :root {
   --mk-frame: #2b2b2e;           /* = --pk-frame */
-  --mk-white-bg: #fbfaf7;        /* = --pk-white-bg (no octave colours) */
-  --mk-white-border: #c9c4b8;    /* = --pk-white-border */
-  --mk-black-bg: #1d1d1f;        /* = --pk-black-bg */
   --mk-black-ratio: 0.6;         /* = --pk-black-ratio */
   --mk-black-h: 62%;             /* = --pk-black-h */
   --mk-focus: #3d7be8;           /* active / focus ring — SYNC: --gd-focus in guitar-chords.css */
@@ -456,8 +451,8 @@
 .mk-white {
   flex: 1 1 0;
   height: 100%;
-  background: var(--mk-oct, var(--mk-white-bg));
-  border: 1px solid var(--mk-white-border);
+  background: var(--mk-oct, var(--ww-key-white));
+  border: 1px solid var(--ww-key-white-line);
   border-top: none;
   border-radius: 0 0 3px 3px;
   align-items: flex-end;
@@ -470,7 +465,7 @@
   width: calc((100% / var(--mk-white-count)) * var(--mk-black-ratio));
   height: var(--mk-black-h);
   transform: translateX(-50%);
-  background: var(--mk-black-bg);
+  background: var(--ww-key-black);
   border: 1px solid #000;
   border-top: none;
   border-radius: 0 0 2px 2px;

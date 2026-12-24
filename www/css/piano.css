@@ -4,12 +4,8 @@
 
 :root {
   --pk-sticky-bg: #ffffff;       /* page colour behind the pinned keyboard */
-  --pk-white-bg: #fbfaf7;
   --pk-white-bg-pressed: #e4e0d6;
-  --pk-white-border: #c9c4b8;
-  --pk-black-bg: #1d1d1f;
   --pk-black-bg-pressed: #3a3a3e;
-  --pk-black-border: #000;
   --pk-highlight: #5e35b1;
   --pk-highlight-black: #7c4dff;
   --pk-focus: #3d7be8;
@@ -19,7 +15,6 @@
   --pk-mute-fg: #f2f2f2;
   --pk-muted-bg: #c62828;        /* Material Red 800 — sound is off */
   --pk-muted-fg: #ffffff;
-
   --pk-white-min: 24px;
   --pk-height: 180px;
   --pk-black-h: 62%;
@@ -78,8 +73,8 @@
   flex: 1 1 0;  /* equal widths; --pk-white-count is set per-board, not on :root */
   min-width: var(--pk-white-min);
   height: 100%;
-  background: var(--pk-oct, var(--pk-white-bg));  /* --pk-oct set per key from colors.js */
-  border: 1px solid var(--pk-white-border);
+  background: var(--pk-oct, var(--ww-key-white));  /* --pk-oct set per key from colors.js */
+  border: 1px solid var(--ww-key-white-line);
   border-top: none;
   border-radius: var(--pk-radius);
   z-index: 1;
@@ -95,8 +90,8 @@
   width: calc((100% / var(--pk-white-count)) * var(--pk-black-ratio));
   height: var(--pk-black-h);
   transform: translateX(-50%);
-  background: var(--pk-black-bg);
-  border: 1px solid var(--pk-black-border);
+  background: var(--ww-key-black);
+  border: 1px solid var(--ww-key-black-line);
   border-top: none;
   border-radius: 0 0 4px 4px;
   box-shadow: inset 0 -6px 0 var(--pk-oct-accent, rgba(255, 255, 255, 0.08));  /* octave stripe */

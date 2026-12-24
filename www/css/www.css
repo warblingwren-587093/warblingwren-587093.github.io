@@ -1,49 +1,18 @@
-
-:root { 
-    --brand-font: 'Cedarville Cursive', cursive; 
+:root {
+    --brand-font: 'Cedarville Cursive', cursive;
     --accent-font: 'Indie Flower', cursive;
-
-  /* share button + modal (www/js/share.js). SYNC: CSS_VERSION in share.js — bump together */
-  --ws-css-version: 1;
-
   --ws-ink: #303030;              /* text, primary button, QR default foreground (share.js QR_DEFAULTS) */
   --ws-ink-soft: #6b6f76;
   --ws-paper: #ffffff;
   --ws-line: #e6e9ee;
   --ws-field: #f5f6f8;
   --ws-accent: #a8dade;           /* www.css border colour */
-  --ws-ok: #2e7d32;
-  --ws-ok-bg: #e8f5e9;
   --ws-focus: rgba(48, 48, 48, 0.35);
-  --ws-veil: rgba(24, 26, 30, 0.55);
-  --ws-radius: 18px;
-  --ws-shadow: 0 24px 64px rgba(16, 18, 22, 0.28), 0 2px 8px rgba(16, 18, 22, 0.12);
   --ws-hit: 44px;                 /* minimum touch target */
-  --ws-qr-max: 260px;
-
   /* footer home link (.footer .homelink) */
   --ww-home-ink: var(--ws-ink);
   --ww-home-hover-bg: var(--ws-field);
   --ww-home-focus: var(--ws-focus);
-
-  /* footer home link (.footer .aboutlink) */
-  --ww-about-ink: var(--ws-ink);
-  --ww-about-hover-bg: var(--ws-field);
-  --ww-about-focus: var(--ws-focus);
-
-  /* about page (.about) */
-  --ab-ink: var(--ws-ink);
-  --ab-ink-soft: var(--ws-ink-soft);
-  --ab-accent: var(--ws-accent);
-  --ab-accent-soft: #e6f4f5;      /* tint of --ws-accent: panels, step numbers */
-  --ab-paper: var(--ws-paper);
-  --ab-line: var(--ws-line);
-  --ab-link: #00796b;             /* teal 700: 5.3:1 on white */
-  --ab-measure: 760px;            /* reading column */
-  --ab-avatar: 160px;
-  --ab-radius: 14px;
-  --ab-shadow: 0 6px 20px rgba(16, 18, 22, 0.12);
-
   /* theory page link list (_includes/theory-menu.html) */
   --tm-ink: var(--ws-ink);
   --tm-ink-soft: var(--ws-ink-soft);
@@ -108,32 +77,20 @@ body {
     transition: transform .25s cubic-bezier(.215,.61,.355,1),box-shadow .25s cubic-bezier(.215,.61,.355,1),-webkit-transform .25s cubic-bezier(.215,.61,.355,1),-webkit-box-shadow .25s cubic-bezier(.215,.61,.355,1);
 /*    padding:  30px;*/
     padding:  2%;
-
     /* box-shadow, not filter: drop-shadow — a filter on an ancestor stops mobile browsers from moving
        position:sticky elements (the pinned keyboard / fretboard) during a touch scroll; they scroll away and
        only snap back when the scroll reverses or stops. Same look on this rectangular box. */
     box-shadow: 0 0.2rem 0.25rem rgba(0, 0, 0, 0.2);
-
     max-width: 90%;
-
     margin-top:  5%;
     margin-left: auto;
     margin-right: auto;
     margin-bottom:  5%;
-
     border-radius:  0.25em;
-
     background-image: url("../img/ux/swatch_ur.png");
     background-position: top right;
     background-repeat: no-repeat;
 }
-
-/*
- * **************************************************************** BORDERS
-*/
-
-.bottom-border {border-bottom: 1px solid #a8dade}
-.top-border {border-top: 1px solid #a8dade;}
 
 /*
  * **************************************************************** HEADER
@@ -154,9 +111,6 @@ body {
     display: flex;
     align-items: center;
 }
-
-
-.header .top-left {}
 .header .top-left .pfp {margin:5px;}
 .header .top-left .title {
     font-size : 2em;
@@ -166,8 +120,6 @@ body {
     font-size : 1em;
     text-align: right;
 }
-
-.header .top-center {}
 .header .top-right {
     display: inline-table;
     width: 100%;
@@ -201,54 +153,10 @@ body {
     margin-right: 2%;
     margin-top: 10px;
 }
-.content .middle-left {}
-.content .middle-center {}
-.content .middle-right {}
-
-/*
- * **************************************************************** SUBSECTION
-*/
-
-.subsection {
-    margin: 15px;
-    text-align: left;
-}
-
-.subsection div.title {
-    font-size : 1.5em;
-    padding: 15px;
-    padding-left: 55px;
-    border-bottom: 1px solid #a8dade;
-    background-repeat: no-repeat;
-    background-position: left center;
-}
-
-.subsection .body {
-    margin-top: 20px;
-    margin-bottom: 10px;
-    padding: 10px;
-}
-
-/*
- * **************************************************************** LISTS
-*/
-
-ul.checklist li {
-    list-style: none;
-    padding: 10px;
-    padding-left: 30px;
-    margin-left: -30px;
-    background-image: url("../img/icons/checkbox.png");
-    background-repeat: no-repeat;
-    background-position: left center;
-    background-size: 20px;
-}
-
 
 /*
  * **************************************************************** BUTTONS
 */
-
 
 * {box-sizing: border-box;}
 
@@ -256,113 +164,6 @@ ul.checklist li {
 *:active {
     outline: none !important;
     -webkit-tap-highlight-color: transparent;
-}
-
-.button-wrapper {
-    display: inline-flex;
-    list-style: none;
-}
-
-.button-wrapper.top {
-    margin-top: 100px;
-}
-
-.button-wrapper.bottom {
-    margin-top: 25px;
-}
-
-.button-wrapper img.icon-img {
-    width: 20px;
-}
-
-.button-wrapper .icon {
-    position: relative;
-    background: #ffffff;
-    border-radius: 50%;
-    padding: 15px;
-    margin: 10px;
-    border: 1px solid #a8dade;
-    width: 60px;
-    height: 60px;
-    font-size: 18px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-.button-wrapper .tooltip {
-    position: absolute;
-    top: 0;
-    font-size: 14px;
-    background: #ffffff;
-    color: #303030;
-    padding: 5px 8px;
-    border-radius: 5px;
-    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    text-align: center;
-    border: 2px solid #fff;
-    width: 150px;
-    background: #fff;
-}
-
-.button-wrapper .tooltip::before {
-    position: absolute;
-    content: "";
-    height: 8px;
-    width: 8px;
-    background: #ffffff;
-    bottom: -3px;
-    left: 50%;
-    transform: translate(-50%) rotate(45deg);
-    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-.button-wrapper .icon:hover {border: 2px solid #fff;}
-
-.button-wrapper .icon:hover .tooltip {
-    top: -45px;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.button-wrapper .icon:hover span,
-.button-wrapper .icon:hover .tooltip {
-    text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
-}
-
-.button-wrapper .contact:hover {
-    background: #f1fbf0;
-    color: #303030;
-}
-
-
-.button-wrapper .contact:hover .tooltip::before {
-    background: #f1fbf0;
-    color: #303030;
-}
-
-.button-wrapper .contact:hover .tooltip {
-    background: #f1fbf0;
-    color: #303030;
-    border: 2px solid #f1fbf0;
-}
-
-
-/*
- * **************************************************************** WRAP IT
-*/
-
-.wrap-it-up {
-    text-align: center;
-    font-weight: bold;
 }
 
 /*
@@ -388,38 +189,13 @@ ul.checklist li {
     height: auto;
 }
 
-.footer .bottom-left {}
-
-/* home link, bottom-left: <div class="homelink"><a ...>Home</a></div> */
-.footer .homelink {
-    text-align: left;
-    margin-top: 24px;
-}
-.footer .homelink a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--ws-hit);
-    min-width: var(--ws-hit);
-    padding: 0 12px;
-    border-radius: 22px;
-    color: var(--ww-home-ink);
-    font-weight: 600;
-    text-decoration: none;
-}
-.footer .homelink a:hover {
-    background: var(--ww-home-hover-bg);
-    text-decoration: underline;
-}
-/* the global *:focus rule removes outlines: keyboard focus needs its own ring */
-.footer .homelink a:focus-visible {
-    box-shadow: 0 0 0 4px var(--ww-home-focus);
-}
-
-/* about link, bottom-left: <div class="aboutlink"><a ...>About</a></div> */
+/* home and about links, bottom-left: <div class="homelink|aboutlink"><a ...>...</a></div> */
+.footer .homelink,
 .footer .aboutlink {
     text-align: left;
     margin-top: 24px;
 }
+.footer .homelink a,
 .footer .aboutlink a {
     display: inline-flex;
     align-items: center;
@@ -431,17 +207,16 @@ ul.checklist li {
     font-weight: 600;
     text-decoration: none;
 }
+.footer .homelink a:hover,
 .footer .aboutlink a:hover {
     background: var(--ww-home-hover-bg);
     text-decoration: underline;
 }
 /* the global *:focus rule removes outlines: keyboard focus needs its own ring */
+.footer .homelink a:focus-visible,
 .footer .aboutlink a:focus-visible {
     box-shadow: 0 0 0 4px var(--ww-home-focus);
 }
-
-.footer .bottom-center {}
-.footer .bottom-right {}
 
 /*
  * **************************************************************** IMAGES / QR CODE
@@ -455,205 +230,131 @@ img:not(.header img) {
                                   which would otherwise stretch the image when its width is capped */
 }
 
-/* QR code page: the 400px square PNG at full size where it fits, scaled down (still square) on phones */
-.qr-code {
-    display: block;
-    width: 400px;
-    max-width: min(100%, calc(100vw - 32px));
-    height: auto;
-    aspect-ratio: 1 / 1;
-    margin: 0 auto;
-    image-rendering: pixelated;   /* crisp module edges when the phone scales the PNG; easier to scan */
-}
-
 /*
- * **************************************************************** SHARE (button + modal, www/js/share.js)
- * Builds on Bootstrap 4.6 .modal / .modal-backdrop / .modal-dialog (CSS only; no Bootstrap JS needed).
+ * **************************************************************** THEORY MENU (_includes/theory-menu.html)
+ * Links to the /theory/ pages: a card per page (title + one-line summary), two columns where they fit, one on phones.
+ * SYNC: one <li> per theory page in the include; update it with every new page (backlog: dynamic menu management).
 */
-
-/* --- share button (bottom of the page) ------------------------------------------ */
-.ws-bar {
-  display: flex;
-  justify-content: center;
-  padding-top: 24px;
-  padding-bottom: 24px;
+.ww-theory-menu {
+    margin: 24px 0;
+    color: var(--tm-ink);
+    font-weight: 400;
+    text-align: left;
 }
-.ws-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: var(--ws-hit);
-  padding: 0 26px;
-  border: 1.5px solid var(--ws-ink);
-  border-radius: 999px;
-  background: var(--ws-paper);
-  color: var(--ws-ink);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+.ww-theory-menu-heading {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--tm-accent);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
 }
-.ws-button:hover { background: var(--ws-ink); color: var(--ws-paper); }
-.ws-button:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ws-focus); }
-
-.ws-icon {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.ww-theory-menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
-
-/* --- modal ------------------------------------------------------------------------ */
-.ws-backdrop { background: var(--ws-veil); }
-.ws-backdrop.show { opacity: 1; }
-.ws-modal { touch-action: manipulation; }
-.ws-dialog { max-width: 400px; }
-.ws-content {
-  border: 0;
-  border-radius: var(--ws-radius);
-  background: var(--ws-paper);
-  box-shadow: var(--ws-shadow);
-  overflow: hidden;
-  text-align: left;
+.ww-theory-menu-item { margin: 0; min-width: 0; }
+.ww-theory-menu-link,
+.ww-theory-menu-link:link,
+.ww-theory-menu-link:visited {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 100%;
+    min-height: var(--ws-hit);
+    padding: 12px 16px;
+    border: 1px solid var(--tm-accent);
+    border-left-width: 4px;
+    border-radius: var(--tm-radius);
+    background: var(--tm-paper);
+    color: var(--tm-ink);
+    text-decoration: none;
+    transition: background-color 120ms ease, box-shadow 120ms ease;
 }
-.ws-modal.fade .ws-dialog { transform: translateY(16px) scale(0.97); transition: transform 0.2s ease-out; }
-.ws-modal.show .ws-dialog { transform: none; }
-
-.ws-header {
-  align-items: flex-start;
-  padding: 20px 16px 4px 24px;
-  border-bottom: 0;
+.ww-theory-menu-link:hover {
+    background: var(--tm-hover-bg);
+    color: var(--tm-ink);
+    text-decoration: none;
 }
-.ws-heads { min-width: 0; padding-top: 6px; }
-.ws-title {
-  margin: 0;
-  font-family: var(--brand-font, inherit);   /* www.css wordmark font */
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--ws-ink);
+/* the global *:focus rule removes outlines: keyboard focus needs its own ring */
+.ww-theory-menu-link:focus-visible { box-shadow: 0 0 0 4px var(--tm-focus); }
+.ww-theory-menu-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
 }
-.ws-summary {
-  margin: 6px 0 0;
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--ws-ink-soft);
-  overflow-wrap: anywhere;
+.ww-theory-menu-link:hover .ww-theory-menu-title { text-decoration: underline; }
+/* the page you're on (aria-current, set by the include) */
+.ww-theory-menu-link[aria-current="page"] {
+    background: var(--tm-hover-bg);
+    border-color: var(--tm-ink);
 }
-.ws-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ws-hit);
-  height: var(--ws-hit);
-  flex: 0 0 auto;
-  margin-left: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ws-ink-soft);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.ws-close:hover { background: var(--ws-field); color: var(--ws-ink); }
-.ws-close:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ws-focus); }
-.ws-close .ws-icon { width: 20px; height: 20px; }
-
-.ws-body { padding: 12px 24px 24px; }
-
-.ws-qr {
-  margin: 0 auto 20px;
-  text-align: center;
-}
-.ws-qr .qr-svg {
-  display: block;
-  width: 100%;
-  max-width: var(--ws-qr-max);
-  height: auto;
-  margin: 0 auto;
-  border-radius: 14px;
-  box-shadow: 0 0 0 1px var(--ws-line);
-}
-.ws-qr-caption {
-  margin-top: 10px;
-  font-size: 14px;
-  color: var(--ws-ink-soft);
-}
-
-/* link + copy: one rounded field with the button inside its right end */
-.ws-link {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px;
-  border: 1px solid var(--ws-line);
-  border-radius: 14px;
-  background: var(--ws-field);
-}
-.ws-input.form-control {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: var(--ws-hit);
-  padding: 0 10px;
-  border: 0;
-  background: transparent;
-  color: var(--ws-ink);
-  font-size: 15px;
-  text-overflow: ellipsis;
-  box-shadow: none;
-}
-.ws-input.form-control:focus { background: transparent; box-shadow: none; }
-.ws-link:focus-within { border-color: var(--ws-ink-soft); }
-.ws-copy {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex: 0 0 auto;
-  min-width: 120px;
-  height: var(--ws-hit);
-  padding: 0 16px;
-  border: 0;
-  border-radius: 11px;
-  background: var(--ws-ink);
-  color: var(--ws-paper);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 120ms ease, color 120ms ease;
-}
-.ws-copy:hover { background: #000; }
-.ws-copy:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ws-focus); }
-.ws-copy.is-copied { background: var(--ws-ok-bg); color: var(--ws-ok); }
-
-.ws-status {
-  min-height: 20px;
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--ws-ink-soft);
-  text-align: center;
+.ww-theory-menu-summary {
+    color: var(--tm-ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.45;
 }
 
 /*
- * **************************************************************** STATIC PAGES (no JavaScript)
- * The C major page on the home page is plain HTML. These classes supply the values piano.js, piano-chords.js,
- * guitar.js and guitar-chords.js write as inline custom properties at runtime: key positions and octave colours
- * (octave families: piano.js OCTAVE_FAMILIES; shades: ROLE_SHADES). Generated by build.py — SYNC with those files.
+ * **************************************************************** MUSIC: SHARED COLOURS
+ * The one copy of every colour that more than one area uses (app, reference pages, theory pages).
+ * SYNC: www/js/colors.js, piano.js OCTAVE_FAMILIES and ROLE_SHADES
 */
 :root {
+  /* pitch class: chord and note badges. The same chord has the same colour on every page */
+  --ww-pc-0: #d32f2f;  /* C */
+  --ww-pc-1: #c2185b;  /* C♯/D♭ */
+  --ww-pc-2: #7b1fa2;  /* D */
+  --ww-pc-3: #512da8;  /* D♯/E♭ */
+  --ww-pc-4: #303f9f;  /* E */
+  --ww-pc-5: #1565c0;  /* F */
+  --ww-pc-6: #01579b;  /* F♯/G♭ */
+  --ww-pc-7: #00695c;  /* G */
+  --ww-pc-8: #2e7d32;  /* G♯/A♭ */
+  --ww-pc-9: #33691e;  /* A */
+  --ww-pc-10: #6d4c41;  /* A♯/B♭ */
+  --ww-pc-11: #bf360c;  /* B */
+
+  /* Roman numeral badges: colour per scale degree */
+  --ww-num-1: #303030;  --ww-num-1-fg: #ffffff;  /* I   home: ink, circle */
+  --ww-num-2: #546e7a;  --ww-num-2-fg: #ffffff;  /* ii  blue grey 600, square */
+  --ww-num-3: #a8dade;  --ww-num-3-fg: #303030;  /* iii brand accent, leaf */
+  --ww-num-4: #ffe082;  --ww-num-4-fg: #303030;  /* IV  amber 200, arch */
+  --ww-num-5: #ffb300;  --ww-num-5-fg: #303030;  /* V   amber 600, arrow (tension pointing home) */
+  --ww-num-6: #cfd8dc;  --ww-num-6-fg: #303030;  /* vi  blue grey 100, mirrored leaf */
+  --ww-num-7: #78909c;  --ww-num-7-fg: #ffffff;  /* vii blue grey 400, hexagon */
+
+  /* keyboard and chord diagrams */
+  --ww-key-white: #fbfaf7;
+  --ww-key-white-line: #c9c4b8;
+  --ww-key-black: #1d1d1f;
+  --ww-key-black-line: #000000;
+  --ww-gd-line: #8a8a92;
+  --ww-gd-nut: #1d1d1f;
+  --ww-gd-label: #6b6b70;
+  --ww-gd-barre: rgba(29, 29, 31, 0.18);
+
+  /* quirky shape tag */
+  --ww-quirk-bg: #fff8e1;  /* amber 50 */
+  --ww-quirk-fg: #5d4300;  /* 8.9:1 on amber 50 */
+  --ww-quirk-line: #ffb300;  /* amber 600 */
+
+  /* circle of fifths */
+  --ww-cf-root: #37474f;  /* Blue Grey 800 — this panel's progression chords (larger, filled) */
+  --ww-cf-root-fg: #ffffff;  /* 10.4:1 on Blue Grey 800 */
+  --ww-cf-relative: #ff5722;  /* Deep Orange 500 — the other panel's chords (highlighted border) */
+  --ww-cf-dot: #eceff1;  /* Blue Grey 50 — every other chord */
+  --ww-cf-dot-fg: #546e7a;  /* Blue Grey 600 — 4.9:1 on Blue Grey 50 */
+  --ww-cf-track: #cfd8dc;  /* Blue Grey 100 — ring tracks */
+
+  --ww-relative-bg: #e0f7fa;  /* Material Cyan 50: relative-key panels */
+  --ww-link: #1565c0;  /* Material Blue 800: 5.6:1 on light grey */
+
+  /* octaves 0-8, by shade */
   --ww-chord-fg: #ffffff;          /* label on a chord-shade (700) key: piano.js keyColors chordFg */
   --ww-o0-100: #ffcdd2;
   --ww-o0-300: #e57373;
@@ -738,523 +439,339 @@ img:not(.header img) {
   --ww-o8-900-fg: #ffffff;
 }
 
-/* octave of a key, pill or note (.ww-o0 … .ww-o8) and chord role of a tone (.ww-r0 root … .ww-r3 7th);
-   scoped to .ww-static so they win over the modules' own fallback rules (.gf-dot / .gf-deg-*) wherever those load */
-.ww-static .ww-o0 { --pk-oct: var(--ww-o0-100); --pk-oct-accent: var(--ww-o0-300); --pk-chord: var(--ww-o0-700); --mk-oct: var(--ww-o0-100); --mk-oct-accent: var(--ww-o0-300); --mk-chord: var(--ww-o0-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o0-100); --ww-r0: var(--ww-o0-900); --ww-r0-fg: var(--ww-o0-900-fg); --ww-r1: var(--ww-o0-700); --ww-r1-fg: var(--ww-o0-700-fg); --ww-r2: var(--ww-o0-500); --ww-r2-fg: var(--ww-o0-500-fg); --ww-r3: var(--ww-o0-300); --ww-r3-fg: var(--ww-o0-300-fg); }
-.ww-static .ww-o1 { --pk-oct: var(--ww-o1-100); --pk-oct-accent: var(--ww-o1-300); --pk-chord: var(--ww-o1-700); --mk-oct: var(--ww-o1-100); --mk-oct-accent: var(--ww-o1-300); --mk-chord: var(--ww-o1-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o1-100); --ww-r0: var(--ww-o1-900); --ww-r0-fg: var(--ww-o1-900-fg); --ww-r1: var(--ww-o1-700); --ww-r1-fg: var(--ww-o1-700-fg); --ww-r2: var(--ww-o1-500); --ww-r2-fg: var(--ww-o1-500-fg); --ww-r3: var(--ww-o1-300); --ww-r3-fg: var(--ww-o1-300-fg); }
-.ww-static .ww-o2 { --pk-oct: var(--ww-o2-100); --pk-oct-accent: var(--ww-o2-300); --pk-chord: var(--ww-o2-700); --mk-oct: var(--ww-o2-100); --mk-oct-accent: var(--ww-o2-300); --mk-chord: var(--ww-o2-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o2-100); --ww-r0: var(--ww-o2-900); --ww-r0-fg: var(--ww-o2-900-fg); --ww-r1: var(--ww-o2-700); --ww-r1-fg: var(--ww-o2-700-fg); --ww-r2: var(--ww-o2-500); --ww-r2-fg: var(--ww-o2-500-fg); --ww-r3: var(--ww-o2-300); --ww-r3-fg: var(--ww-o2-300-fg); }
-.ww-static .ww-o3 { --pk-oct: var(--ww-o3-100); --pk-oct-accent: var(--ww-o3-300); --pk-chord: var(--ww-o3-700); --mk-oct: var(--ww-o3-100); --mk-oct-accent: var(--ww-o3-300); --mk-chord: var(--ww-o3-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o3-100); --ww-r0: var(--ww-o3-900); --ww-r0-fg: var(--ww-o3-900-fg); --ww-r1: var(--ww-o3-700); --ww-r1-fg: var(--ww-o3-700-fg); --ww-r2: var(--ww-o3-500); --ww-r2-fg: var(--ww-o3-500-fg); --ww-r3: var(--ww-o3-300); --ww-r3-fg: var(--ww-o3-300-fg); }
-.ww-static .ww-o4 { --pk-oct: var(--ww-o4-100); --pk-oct-accent: var(--ww-o4-300); --pk-chord: var(--ww-o4-700); --mk-oct: var(--ww-o4-100); --mk-oct-accent: var(--ww-o4-300); --mk-chord: var(--ww-o4-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o4-100); --ww-r0: var(--ww-o4-900); --ww-r0-fg: var(--ww-o4-900-fg); --ww-r1: var(--ww-o4-700); --ww-r1-fg: var(--ww-o4-700-fg); --ww-r2: var(--ww-o4-500); --ww-r2-fg: var(--ww-o4-500-fg); --ww-r3: var(--ww-o4-300); --ww-r3-fg: var(--ww-o4-300-fg); }
-.ww-static .ww-o5 { --pk-oct: var(--ww-o5-100); --pk-oct-accent: var(--ww-o5-300); --pk-chord: var(--ww-o5-700); --mk-oct: var(--ww-o5-100); --mk-oct-accent: var(--ww-o5-300); --mk-chord: var(--ww-o5-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o5-100); --ww-r0: var(--ww-o5-900); --ww-r0-fg: var(--ww-o5-900-fg); --ww-r1: var(--ww-o5-700); --ww-r1-fg: var(--ww-o5-700-fg); --ww-r2: var(--ww-o5-500); --ww-r2-fg: var(--ww-o5-500-fg); --ww-r3: var(--ww-o5-300); --ww-r3-fg: var(--ww-o5-300-fg); }
-.ww-static .ww-o6 { --pk-oct: var(--ww-o6-100); --pk-oct-accent: var(--ww-o6-300); --pk-chord: var(--ww-o6-700); --mk-oct: var(--ww-o6-100); --mk-oct-accent: var(--ww-o6-300); --mk-chord: var(--ww-o6-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o6-100); --ww-r0: var(--ww-o6-900); --ww-r0-fg: var(--ww-o6-900-fg); --ww-r1: var(--ww-o6-700); --ww-r1-fg: var(--ww-o6-700-fg); --ww-r2: var(--ww-o6-500); --ww-r2-fg: var(--ww-o6-500-fg); --ww-r3: var(--ww-o6-300); --ww-r3-fg: var(--ww-o6-300-fg); }
-.ww-static .ww-o7 { --pk-oct: var(--ww-o7-100); --pk-oct-accent: var(--ww-o7-300); --pk-chord: var(--ww-o7-700); --mk-oct: var(--ww-o7-100); --mk-oct-accent: var(--ww-o7-300); --mk-chord: var(--ww-o7-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o7-100); --ww-r0: var(--ww-o7-900); --ww-r0-fg: var(--ww-o7-900-fg); --ww-r1: var(--ww-o7-700); --ww-r1-fg: var(--ww-o7-700-fg); --ww-r2: var(--ww-o7-500); --ww-r2-fg: var(--ww-o7-500-fg); --ww-r3: var(--ww-o7-300); --ww-r3-fg: var(--ww-o7-300-fg); }
-.ww-static .ww-o8 { --pk-oct: var(--ww-o8-100); --pk-oct-accent: var(--ww-o8-300); --pk-chord: var(--ww-o8-700); --mk-oct: var(--ww-o8-100); --mk-oct-accent: var(--ww-o8-300); --mk-chord: var(--ww-o8-700); --mk-chord-fg: var(--ww-chord-fg); --cd-octave-bg: var(--ww-o8-100); --ww-r0: var(--ww-o8-900); --ww-r0-fg: var(--ww-o8-900-fg); --ww-r1: var(--ww-o8-700); --ww-r1-fg: var(--ww-o8-700-fg); --ww-r2: var(--ww-o8-500); --ww-r2-fg: var(--ww-o8-500-fg); --ww-r3: var(--ww-o8-300); --ww-r3-fg: var(--ww-o8-300-fg); }
-.ww-static .ww-r0 { --cd-circle-bg: var(--ww-r0); --cd-circle-fg: var(--ww-r0-fg); --cd-dot-bg: var(--ww-r0); --cd-dot-fg: var(--ww-r0-fg); --pk-mark-bg: var(--ww-r0); --pk-mark-fg: var(--ww-r0-fg); --pk-badge-bg: var(--ww-r0); --pk-badge-fg: var(--ww-r0-fg); --mk-mark-bg: var(--ww-r0); --gf-dot-bg: var(--ww-r0); --gf-dot-fg: var(--ww-r0-fg); --gd-dot-bg: var(--ww-r0); --gd-dot-fg: var(--ww-r0-fg); }
-.ww-static .ww-r1 { --cd-circle-bg: var(--ww-r1); --cd-circle-fg: var(--ww-r1-fg); --cd-dot-bg: var(--ww-r1); --cd-dot-fg: var(--ww-r1-fg); --pk-mark-bg: var(--ww-r1); --pk-mark-fg: var(--ww-r1-fg); --pk-badge-bg: var(--ww-r1); --pk-badge-fg: var(--ww-r1-fg); --mk-mark-bg: var(--ww-r1); --gf-dot-bg: var(--ww-r1); --gf-dot-fg: var(--ww-r1-fg); --gd-dot-bg: var(--ww-r1); --gd-dot-fg: var(--ww-r1-fg); }
-.ww-static .ww-r2 { --cd-circle-bg: var(--ww-r2); --cd-circle-fg: var(--ww-r2-fg); --cd-dot-bg: var(--ww-r2); --cd-dot-fg: var(--ww-r2-fg); --pk-mark-bg: var(--ww-r2); --pk-mark-fg: var(--ww-r2-fg); --pk-badge-bg: var(--ww-r2); --pk-badge-fg: var(--ww-r2-fg); --mk-mark-bg: var(--ww-r2); --gf-dot-bg: var(--ww-r2); --gf-dot-fg: var(--ww-r2-fg); --gd-dot-bg: var(--ww-r2); --gd-dot-fg: var(--ww-r2-fg); }
-.ww-static .ww-r3 { --cd-circle-bg: var(--ww-r3); --cd-circle-fg: var(--ww-r3-fg); --cd-dot-bg: var(--ww-r3); --cd-dot-fg: var(--ww-r3-fg); --pk-mark-bg: var(--ww-r3); --pk-mark-fg: var(--ww-r3-fg); --pk-badge-bg: var(--ww-r3); --pk-badge-fg: var(--ww-r3-fg); --mk-mark-bg: var(--ww-r3); --gf-dot-bg: var(--ww-r3); --gf-dot-fg: var(--ww-r3-fg); --gd-dot-bg: var(--ww-r3); --gd-dot-fg: var(--ww-r3-fg); }
+/*
+ * **************************************************************** MUSIC: SHARED BADGES AND DRAWINGS
+ * ww-num     Roman numeral badge          ww-piano   one-octave keyboard <svg>
+ * ww-guitar  chord diagram <svg>          ww-quirk   quirky shape tag
+ * ww-oct-N   octave colours (0-8)         ww-role-N  chord role: 0 root ... 3 seventh
+ * ww-root    the chord's root
+ * Add a class here when a second area needs it. Do not copy it into an area file.
+*/
+/* Roman numeral badge <span>: one shape and colour per scale degree.
+   .ww-num is for running text. .cp-num is the app's: it takes text size and weight from its container. */
+.ww-num,
+.cp-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2em;
+  padding: 0.05em 0.55em;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.ww-num {
+  margin: 0.1em 0.06em;
+  font-size: 0.92em;
+  font-weight: 700;
+  vertical-align: baseline;
+}
+.ww-num-upper { font-style: normal; }
+.ww-num-lower { font-style: italic; }
+.ww-num-1 { background: var(--ww-num-1); color: var(--ww-num-1-fg); border-radius: 999px; }
+.ww-num-2 { background: var(--ww-num-2); color: var(--ww-num-2-fg); border-radius: 3px; }
+.ww-num-3 { background: var(--ww-num-3); color: var(--ww-num-3-fg); border-radius: 12px 3px 12px 3px; }
+.ww-num-4 { background: var(--ww-num-4); color: var(--ww-num-4-fg); border-radius: 12px 12px 3px 3px; }
+.ww-num-5 {
+  background: var(--ww-num-5);
+  color: var(--ww-num-5-fg);
+  padding-right: 0.95em;
+  clip-path: polygon(0 0, calc(100% - 0.55em) 0, 100% 50%, calc(100% - 0.55em) 100%, 0 100%);
+  border-radius: 3px 0 0 3px;
+}
+.ww-num-6 { background: var(--ww-num-6); color: var(--ww-num-6-fg); border-radius: 3px 12px 3px 12px; }
+.ww-num-7 {
+  background: var(--ww-num-7);
+  color: var(--ww-num-7-fg);
+  padding-left: 0.85em;
+  padding-right: 0.85em;
+  clip-path: polygon(0.45em 0, calc(100% - 0.45em) 0, 100% 50%, calc(100% - 0.45em) 100%, 0.45em 100%, 0 50%);
+}
+/* ♭VII, ♭VI: borrowed from outside the key, striped */
+.ww-num-altered {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0 4px, transparent 4px 8px);
+}
 
-/* key geometry: white keys in a board, black-key position, badge centre (half key widths) */
-.ww-pkw-52 { --pk-white-count: 52; }
-.ww-pkw-15 { --pk-white-count: 15; }
-.ww-mkw-7 { --mk-white-count: 7; }
-.ww-pkp-1 { --pk-pos: 1; }
-.ww-pkp-2 { --pk-pos: 2; }
-.ww-pkp-3 { --pk-pos: 3; }
-.ww-pkp-4 { --pk-pos: 4; }
-.ww-pkp-5 { --pk-pos: 5; }
-.ww-pkp-6 { --pk-pos: 6; }
-.ww-pkp-7 { --pk-pos: 7; }
-.ww-pkp-8 { --pk-pos: 8; }
-.ww-pkp-9 { --pk-pos: 9; }
-.ww-pkp-10 { --pk-pos: 10; }
-.ww-pkp-11 { --pk-pos: 11; }
-.ww-pkp-12 { --pk-pos: 12; }
-.ww-pkp-13 { --pk-pos: 13; }
-.ww-pkp-14 { --pk-pos: 14; }
-.ww-pkp-15 { --pk-pos: 15; }
-.ww-pkp-16 { --pk-pos: 16; }
-.ww-pkp-17 { --pk-pos: 17; }
-.ww-pkp-18 { --pk-pos: 18; }
-.ww-pkp-19 { --pk-pos: 19; }
-.ww-pkp-20 { --pk-pos: 20; }
-.ww-pkp-21 { --pk-pos: 21; }
-.ww-pkp-22 { --pk-pos: 22; }
-.ww-pkp-23 { --pk-pos: 23; }
-.ww-pkp-24 { --pk-pos: 24; }
-.ww-pkp-25 { --pk-pos: 25; }
-.ww-pkp-26 { --pk-pos: 26; }
-.ww-pkp-27 { --pk-pos: 27; }
-.ww-pkp-28 { --pk-pos: 28; }
-.ww-pkp-29 { --pk-pos: 29; }
-.ww-pkp-30 { --pk-pos: 30; }
-.ww-pkp-31 { --pk-pos: 31; }
-.ww-pkp-32 { --pk-pos: 32; }
-.ww-pkp-33 { --pk-pos: 33; }
-.ww-pkp-34 { --pk-pos: 34; }
-.ww-pkp-35 { --pk-pos: 35; }
-.ww-pkp-36 { --pk-pos: 36; }
-.ww-pkp-37 { --pk-pos: 37; }
-.ww-pkp-38 { --pk-pos: 38; }
-.ww-pkp-39 { --pk-pos: 39; }
-.ww-pkp-40 { --pk-pos: 40; }
-.ww-pkp-41 { --pk-pos: 41; }
-.ww-pkp-42 { --pk-pos: 42; }
-.ww-pkp-43 { --pk-pos: 43; }
-.ww-pkp-44 { --pk-pos: 44; }
-.ww-pkp-45 { --pk-pos: 45; }
-.ww-pkp-46 { --pk-pos: 46; }
-.ww-pkp-47 { --pk-pos: 47; }
-.ww-pkp-48 { --pk-pos: 48; }
-.ww-pkp-49 { --pk-pos: 49; }
-.ww-pkp-50 { --pk-pos: 50; }
-.ww-pkp-51 { --pk-pos: 51; }
-.ww-pkp-52 { --pk-pos: 52; }
-.ww-pkc-1 { --pk-center: 0.5; }
-.ww-pkc-2 { --pk-center: 1; }
-.ww-pkc-3 { --pk-center: 1.5; }
-.ww-pkc-4 { --pk-center: 2; }
-.ww-pkc-5 { --pk-center: 2.5; }
-.ww-pkc-6 { --pk-center: 3; }
-.ww-pkc-7 { --pk-center: 3.5; }
-.ww-pkc-8 { --pk-center: 4; }
-.ww-pkc-9 { --pk-center: 4.5; }
-.ww-pkc-10 { --pk-center: 5; }
-.ww-pkc-11 { --pk-center: 5.5; }
-.ww-pkc-12 { --pk-center: 6; }
-.ww-pkc-13 { --pk-center: 6.5; }
-.ww-pkc-14 { --pk-center: 7; }
-.ww-pkc-15 { --pk-center: 7.5; }
-.ww-pkc-16 { --pk-center: 8; }
-.ww-pkc-17 { --pk-center: 8.5; }
-.ww-pkc-18 { --pk-center: 9; }
-.ww-pkc-19 { --pk-center: 9.5; }
-.ww-pkc-20 { --pk-center: 10; }
-.ww-pkc-21 { --pk-center: 10.5; }
-.ww-pkc-22 { --pk-center: 11; }
-.ww-pkc-23 { --pk-center: 11.5; }
-.ww-pkc-24 { --pk-center: 12; }
-.ww-pkc-25 { --pk-center: 12.5; }
-.ww-pkc-26 { --pk-center: 13; }
-.ww-pkc-27 { --pk-center: 13.5; }
-.ww-pkc-28 { --pk-center: 14; }
-.ww-pkc-29 { --pk-center: 14.5; }
-.ww-pkc-30 { --pk-center: 15; }
-.ww-pkc-31 { --pk-center: 15.5; }
-.ww-pkc-32 { --pk-center: 16; }
-.ww-pkc-33 { --pk-center: 16.5; }
-.ww-pkc-34 { --pk-center: 17; }
-.ww-pkc-35 { --pk-center: 17.5; }
-.ww-pkc-36 { --pk-center: 18; }
-.ww-pkc-37 { --pk-center: 18.5; }
-.ww-pkc-38 { --pk-center: 19; }
-.ww-pkc-39 { --pk-center: 19.5; }
-.ww-pkc-40 { --pk-center: 20; }
-.ww-pkc-41 { --pk-center: 20.5; }
-.ww-pkc-42 { --pk-center: 21; }
-.ww-pkc-43 { --pk-center: 21.5; }
-.ww-pkc-44 { --pk-center: 22; }
-.ww-pkc-45 { --pk-center: 22.5; }
-.ww-pkc-46 { --pk-center: 23; }
-.ww-pkc-47 { --pk-center: 23.5; }
-.ww-pkc-48 { --pk-center: 24; }
-.ww-pkc-49 { --pk-center: 24.5; }
-.ww-pkc-50 { --pk-center: 25; }
-.ww-pkc-51 { --pk-center: 25.5; }
-.ww-pkc-52 { --pk-center: 26; }
-.ww-pkc-53 { --pk-center: 26.5; }
-.ww-pkc-54 { --pk-center: 27; }
-.ww-pkc-55 { --pk-center: 27.5; }
-.ww-pkc-56 { --pk-center: 28; }
-.ww-pkc-57 { --pk-center: 28.5; }
-.ww-pkc-58 { --pk-center: 29; }
-.ww-pkc-59 { --pk-center: 29.5; }
-.ww-pkc-60 { --pk-center: 30; }
-.ww-pkc-61 { --pk-center: 30.5; }
-.ww-pkc-62 { --pk-center: 31; }
-.ww-pkc-63 { --pk-center: 31.5; }
-.ww-pkc-64 { --pk-center: 32; }
-.ww-pkc-65 { --pk-center: 32.5; }
-.ww-pkc-66 { --pk-center: 33; }
-.ww-pkc-67 { --pk-center: 33.5; }
-.ww-pkc-68 { --pk-center: 34; }
-.ww-pkc-69 { --pk-center: 34.5; }
-.ww-pkc-70 { --pk-center: 35; }
-.ww-pkc-71 { --pk-center: 35.5; }
-.ww-pkc-72 { --pk-center: 36; }
-.ww-pkc-73 { --pk-center: 36.5; }
-.ww-pkc-74 { --pk-center: 37; }
-.ww-pkc-75 { --pk-center: 37.5; }
-.ww-pkc-76 { --pk-center: 38; }
-.ww-pkc-77 { --pk-center: 38.5; }
-.ww-pkc-78 { --pk-center: 39; }
-.ww-pkc-79 { --pk-center: 39.5; }
-.ww-pkc-80 { --pk-center: 40; }
-.ww-pkc-81 { --pk-center: 40.5; }
-.ww-pkc-82 { --pk-center: 41; }
-.ww-pkc-83 { --pk-center: 41.5; }
-.ww-pkc-84 { --pk-center: 42; }
-.ww-pkc-85 { --pk-center: 42.5; }
-.ww-pkc-86 { --pk-center: 43; }
-.ww-pkc-87 { --pk-center: 43.5; }
-.ww-pkc-88 { --pk-center: 44; }
-.ww-pkc-89 { --pk-center: 44.5; }
-.ww-pkc-90 { --pk-center: 45; }
-.ww-pkc-91 { --pk-center: 45.5; }
-.ww-pkc-92 { --pk-center: 46; }
-.ww-pkc-93 { --pk-center: 46.5; }
-.ww-pkc-94 { --pk-center: 47; }
-.ww-pkc-95 { --pk-center: 47.5; }
-.ww-pkc-96 { --pk-center: 48; }
-.ww-pkc-97 { --pk-center: 48.5; }
-.ww-pkc-98 { --pk-center: 49; }
-.ww-pkc-99 { --pk-center: 49.5; }
-.ww-pkc-100 { --pk-center: 50; }
-.ww-pkc-101 { --pk-center: 50.5; }
-.ww-pkc-102 { --pk-center: 51; }
-.ww-pkc-103 { --pk-center: 51.5; }
-.ww-pkc-104 { --pk-center: 52; }
-.ww-mkp-1 { --mk-pos: 1; }
-.ww-mkp-2 { --mk-pos: 2; }
-.ww-mkp-3 { --mk-pos: 3; }
-.ww-mkp-4 { --mk-pos: 4; }
-.ww-mkp-5 { --mk-pos: 5; }
-.ww-mkp-6 { --mk-pos: 6; }
-.ww-mkp-7 { --mk-pos: 7; }
+/* one-octave keyboard <svg> (as .mk on the rest of the site) */
+.ww-piano {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  margin: 0 auto;
+}
 
-/* the drawings' presentation, which the modules set as SVG attributes */
-.ww-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.ww-static .gf-svg { width: 100%; height: auto; }
-.ww-static .gf-board { fill: url(#ww-gf-wood); }
-.ww-static .gf-grain { filter: url(#ww-gf-grain); }
-.ww-static .ww-gf--full .gf-grain { clip-path: url(#ww-gf-board-full); }
-.ww-static .ww-gf--compact .gf-grain { clip-path: url(#ww-gf-board-compact); }
-.ww-static .gf-inlay { fill: url(#ww-gf-pearl); }
-.ww-static .gf-fret { fill: url(#ww-gf-fret); }
-.ww-static .gf-nut { fill: url(#ww-gf-nut); }
-.ww-static .gf-string, .ww-static .gf-string-shadow, .ww-static .gf-string-hi, .ww-static .gf-winding { fill: none; }
-.ww-static .gf-winding { stroke-dasharray: 0.9 1.1; }
-.ww-static .gf-string.ww-gauge-1, .ww-static .gf-winding.ww-gauge-1 { stroke-width: 1.37; }
-.ww-static .gf-string-shadow.ww-gauge-1 { stroke-width: 1.37; }
-.ww-static .gf-string-hi.ww-gauge-1 { stroke-width: 0.50; }
-.ww-static .gf-string.ww-gauge-2, .ww-static .gf-winding.ww-gauge-2 { stroke-width: 1.53; }
-.ww-static .gf-string-shadow.ww-gauge-2 { stroke-width: 1.53; }
-.ww-static .gf-string-hi.ww-gauge-2 { stroke-width: 0.54; }
-.ww-static .gf-string.ww-gauge-3, .ww-static .gf-winding.ww-gauge-3 { stroke-width: 1.76; }
-.ww-static .gf-string-shadow.ww-gauge-3 { stroke-width: 1.76; }
-.ww-static .gf-string-hi.ww-gauge-3 { stroke-width: 0.62; }
-.ww-static .gf-string.ww-gauge-4, .ww-static .gf-winding.ww-gauge-4 { stroke-width: 2.27; }
-.ww-static .gf-string-shadow.ww-gauge-4 { stroke-width: 2.27; }
-.ww-static .gf-string-hi.ww-gauge-4 { stroke-width: 0.79; }
-.ww-static .gf-string.ww-gauge-5, .ww-static .gf-winding.ww-gauge-5 { stroke-width: 2.83; }
-.ww-static .gf-string-shadow.ww-gauge-5 { stroke-width: 2.83; }
-.ww-static .gf-string-hi.ww-gauge-5 { stroke-width: 0.99; }
-.ww-static .gf-string.ww-gauge-6, .ww-static .gf-winding.ww-gauge-6 { stroke-width: 3.40; }
-.ww-static .gf-string-shadow.ww-gauge-6 { stroke-width: 3.40; }
-.ww-static .gf-string-hi.ww-gauge-6 { stroke-width: 1.19; }
-.ww-static .gf-open-text, .ww-static .gf-num, .ww-static .gf-dot-t { text-anchor: middle; dominant-baseline: central; }
-.ww-static .gf-dot-t { font-size: 12px; }
-.ww-static .gd-dot-c { fill: var(--gd-dot-bg); }
-.ww-static .gd-dot-t { fill: var(--gd-dot-fg); font-size: 9.5px; text-anchor: middle; dominant-baseline: central; }
-.ww-static .gd-dot--open .gd-dot-t { font-size: 8px; }
-.ww-static .gd-mute { text-anchor: middle; dominant-baseline: central; }
-.ww-static .gd-base { text-anchor: end; dominant-baseline: central; }
+/* white key <rect>: octave tint; chord keys in the octave's chord shade */
+.ww-piano-white {
+  fill: var(--ww-oct-light, var(--ww-key-white));
+  stroke: var(--ww-key-white-line);
+  stroke-width: 1;
+}
+
+/* black key <rect> */
+.ww-piano-black {
+  fill: var(--ww-key-black);
+  stroke: var(--ww-key-black-line);
+  stroke-width: 1;
+}
+.ww-piano-white.ww-piano-chord,
+.ww-piano-black.ww-piano-chord { fill: var(--ww-oct-chord, var(--ww-key-black)); }
+.ww-piano-black.ww-piano-chord { stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.5; }
+
+/* note name on a white key <text> */
+.ww-piano-label {
+  fill: var(--ww-chord-fg);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* note circle on a black key <circle>: chord-role shade */
+.ww-piano-mark {
+  fill: var(--ww-dot, #555555);
+  stroke: rgba(0, 0, 0, 0.6);
+  stroke-width: 0.75;
+}
+
+/* note name on a black key <text> */
+.ww-piano-mark-label {
+  fill: var(--ww-chord-fg);
+  font-size: 7px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* chord diagram <svg> (as .gd on the rest of the site) */
+.ww-guitar {
+  display: block;
+  width: 100%;
+  max-width: 110px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+/* fret <line> and string <line> */
+.ww-guitar-fret,
+.ww-guitar-string {
+  stroke: var(--ww-gd-line);
+  stroke-width: 1.2;
+}
+
+/* nut <rect> */
+.ww-guitar-nut {
+  fill: var(--ww-gd-nut);
+}
+
+/* lowest fret label <text> */
+.ww-guitar-base {
+  fill: var(--ww-gd-label);
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: end;
+  dominant-baseline: central;
+}
+
+/* muted string <text> */
+.ww-guitar-mute {
+  fill: var(--ww-gd-label);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* barre <rect> */
+.ww-guitar-barre {
+  fill: var(--ww-gd-barre);
+}
+
+/* fretted or open note <g> */
+.ww-guitar-dot {
+}
+
+/* open string note */
+.ww-guitar-open {
+}
+
+/* note <circle>: chord-role shade of its octave */
+.ww-guitar-dot-circle {
+  fill: var(--ww-dot, #555555);
+  stroke: rgba(0, 0, 0, 0.25);
+  stroke-width: 1;
+}
+
+/* note name <text> */
+.ww-guitar-dot-label {
+  fill: var(--ww-dot-fg, #ffffff);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.ww-guitar-open .ww-guitar-dot-label { font-size: 7.5px; }
+
+/* quirky shape marker under a keyboard or guitar diagram <span> (Drawing.guitar_quirk / piano_quirk): a voicing worth noticing, not an error */
+.ww-quirk {
+  display: inline-block;
+  margin: 4px 0 2px;
+  padding: 1px 8px;
+  border: 1px solid var(--ww-quirk-line);
+  border-radius: 999px;
+  background: var(--ww-quirk-bg);
+  color: var(--ww-quirk-fg);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.ww-guitar-dot.ww-root .ww-guitar-dot-circle,
+.ww-piano-mark.ww-root { stroke: #ffffff; stroke-width: 2; filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9)); }
+
+/* octave of a key or note: the site's octave colours (www.css STATIC PAGES --ww-oN-*) */
+.ww-oct-0 { --ww-oct-light: var(--ww-o0-100); --ww-oct-chord: var(--ww-o0-700); --ww-r0: var(--ww-o0-900); --ww-r0-fg: var(--ww-o0-900-fg); --ww-r1: var(--ww-o0-700); --ww-r1-fg: var(--ww-o0-700-fg); --ww-r2: var(--ww-o0-500); --ww-r2-fg: var(--ww-o0-500-fg); --ww-r3: var(--ww-o0-300); --ww-r3-fg: var(--ww-o0-300-fg); }
+.ww-oct-1 { --ww-oct-light: var(--ww-o1-100); --ww-oct-chord: var(--ww-o1-700); --ww-r0: var(--ww-o1-900); --ww-r0-fg: var(--ww-o1-900-fg); --ww-r1: var(--ww-o1-700); --ww-r1-fg: var(--ww-o1-700-fg); --ww-r2: var(--ww-o1-500); --ww-r2-fg: var(--ww-o1-500-fg); --ww-r3: var(--ww-o1-300); --ww-r3-fg: var(--ww-o1-300-fg); }
+.ww-oct-2 { --ww-oct-light: var(--ww-o2-100); --ww-oct-chord: var(--ww-o2-700); --ww-r0: var(--ww-o2-900); --ww-r0-fg: var(--ww-o2-900-fg); --ww-r1: var(--ww-o2-700); --ww-r1-fg: var(--ww-o2-700-fg); --ww-r2: var(--ww-o2-500); --ww-r2-fg: var(--ww-o2-500-fg); --ww-r3: var(--ww-o2-300); --ww-r3-fg: var(--ww-o2-300-fg); }
+.ww-oct-3 { --ww-oct-light: var(--ww-o3-100); --ww-oct-chord: var(--ww-o3-700); --ww-r0: var(--ww-o3-900); --ww-r0-fg: var(--ww-o3-900-fg); --ww-r1: var(--ww-o3-700); --ww-r1-fg: var(--ww-o3-700-fg); --ww-r2: var(--ww-o3-500); --ww-r2-fg: var(--ww-o3-500-fg); --ww-r3: var(--ww-o3-300); --ww-r3-fg: var(--ww-o3-300-fg); }
+.ww-oct-4 { --ww-oct-light: var(--ww-o4-100); --ww-oct-chord: var(--ww-o4-700); --ww-r0: var(--ww-o4-900); --ww-r0-fg: var(--ww-o4-900-fg); --ww-r1: var(--ww-o4-700); --ww-r1-fg: var(--ww-o4-700-fg); --ww-r2: var(--ww-o4-500); --ww-r2-fg: var(--ww-o4-500-fg); --ww-r3: var(--ww-o4-300); --ww-r3-fg: var(--ww-o4-300-fg); }
+.ww-oct-5 { --ww-oct-light: var(--ww-o5-100); --ww-oct-chord: var(--ww-o5-700); --ww-r0: var(--ww-o5-900); --ww-r0-fg: var(--ww-o5-900-fg); --ww-r1: var(--ww-o5-700); --ww-r1-fg: var(--ww-o5-700-fg); --ww-r2: var(--ww-o5-500); --ww-r2-fg: var(--ww-o5-500-fg); --ww-r3: var(--ww-o5-300); --ww-r3-fg: var(--ww-o5-300-fg); }
+.ww-oct-6 { --ww-oct-light: var(--ww-o6-100); --ww-oct-chord: var(--ww-o6-700); --ww-r0: var(--ww-o6-900); --ww-r0-fg: var(--ww-o6-900-fg); --ww-r1: var(--ww-o6-700); --ww-r1-fg: var(--ww-o6-700-fg); --ww-r2: var(--ww-o6-500); --ww-r2-fg: var(--ww-o6-500-fg); --ww-r3: var(--ww-o6-300); --ww-r3-fg: var(--ww-o6-300-fg); }
+.ww-oct-7 { --ww-oct-light: var(--ww-o7-100); --ww-oct-chord: var(--ww-o7-700); --ww-r0: var(--ww-o7-900); --ww-r0-fg: var(--ww-o7-900-fg); --ww-r1: var(--ww-o7-700); --ww-r1-fg: var(--ww-o7-700-fg); --ww-r2: var(--ww-o7-500); --ww-r2-fg: var(--ww-o7-500-fg); --ww-r3: var(--ww-o7-300); --ww-r3-fg: var(--ww-o7-300-fg); }
+.ww-oct-8 { --ww-oct-light: var(--ww-o8-100); --ww-oct-chord: var(--ww-o8-700); --ww-r0: var(--ww-o8-900); --ww-r0-fg: var(--ww-o8-900-fg); --ww-r1: var(--ww-o8-700); --ww-r1-fg: var(--ww-o8-700-fg); --ww-r2: var(--ww-o8-500); --ww-r2-fg: var(--ww-o8-500-fg); --ww-r3: var(--ww-o8-300); --ww-r3-fg: var(--ww-o8-300-fg); }
+
+/* chord role of a note (root darkest -> 7th lightest), in its octave's colours */
+.ww-role-0 { --ww-dot: var(--ww-r0); --ww-dot-fg: var(--ww-r0-fg); }
+.ww-role-1 { --ww-dot: var(--ww-r1); --ww-dot-fg: var(--ww-r1-fg); }
+.ww-role-2 { --ww-dot: var(--ww-r2); --ww-dot-fg: var(--ww-r2-fg); }
+.ww-role-3 { --ww-dot: var(--ww-r3); --ww-dot-fg: var(--ww-r3-fg); }
 
 /*
- * **************************************************************** NO-SCRIPT MESSAGE (#no-script, inside #static)
- * Shown only when JavaScript is off: dashboard.js empties #static as soon as it runs.
- * #no-script is a direct child of the Bootstrap .row #static, so it takes the row's full width and gutters itself.
+ * **************************************************************** REFERENCE MENU (_includes/reference_menu.html)
+ * Links to every chord reference page, under the content of every page.
 */
 :root {
-  --ns-bg: #fff8e1;               /* Material Amber 50 */
-  --ns-border: #ffb300;           /* Material Amber 600 */
-  --ns-fg: #303030;               /* = --ws-ink */
-  --ns-muted: #5f5f66;
-  --ns-link: #1565c0;             /* Material Blue 800: 5.6:1 on Amber 50 */
+  --ref-menu-gap: 64px;            /* space above the menu */
+  --ref-rule: #e0e0e0;
+  --ref-menu-sticky-top: 0px;      /* where the genre headers stick; set to the pinned fretboard's height if it overlaps */
+  --ref-focus: rgba(21, 101, 192, 0.35);
+  --ref-surface-alt: #f5f5f5;
 }
-#no-script,
-.no-script {
-  flex: 0 0 calc(100% - 30px);
-  max-width: calc(100% - 30px);
-  margin: 15px 15px 25px;
-  padding: 16px 20px 16px 18px;
-  border: 1px solid var(--ns-border);
-  border-left-width: 6px;
-  border-radius: 10px;
-  background: var(--ns-bg);
-  color: var(--ns-fg);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
+.ref-menu {
+  margin-top: var(--ref-menu-gap);
+  padding-top: 16px;
   text-align: left;
+  color: var(--ws-ink);
 }
-#no-script > :first-child,
-.no-script > :first-child { margin-top: 0; }
-#no-script > :last-child,
-.no-script > :last-child { margin-bottom: 0; }
-#no-script h2, #no-script h3, #no-script strong,
-.no-script h2, .no-script h3, .no-script strong {
-  color: var(--ns-fg);
+
+/* menu column <div>: one or more genres, balanced by Liquid; light vertical line between columns (which column starts a row: BREAKPOINTS) */
+.ref-menu-col {
+  margin-bottom: 24px;
+  border-left: 1px solid var(--ref-rule);
+}
+
+/* genre <h2>: sticks to the top of the screen while its genre scrolls past */
+.ref-menu-genre {
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--ref-menu-sticky-top);
+  z-index: 5;                      /* above the links; below the pinned keyboard / fretboard (1020 / 1021) */
+  margin: 0 0 8px;
+  padding: 10px 0 8px;
+  border-bottom: 2px solid var(--ww-cf-root);
+  background: var(--ws-paper);  /* opaque, so the links scroll behind it */
+  color: var(--ws-ink);
+  font-size: 1.25rem;
   font-weight: 700;
 }
-#no-script h2, #no-script h3,
-.no-script h2, .no-script h3 { margin: 0 0 6px; font-size: 18px; }
-#no-script p,
-.no-script p { margin: 0 0 6px; }
-#no-script small,
-.no-script small { color: var(--ns-muted); font-size: 14px; }
-#no-script a,
-.no-script a { color: var(--ns-link); font-weight: 600; text-decoration: underline; }
 
-/*
- * **************************************************************** ABOUT (about/index.html)
- * One centred reading column. body is centred and weight 100 (proxima-nova Thin): .about resets both for long text.
-*/
-.about {
-    max-width: var(--ab-measure);
-    margin: 0 auto 48px;
-    color: var(--ab-ink);
-    font-weight: 400;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    text-align: left;
+/* a second genre in the same column (Bluegrass under Country): space above its <h2> */
+.ref-menu-group + .ref-menu-genre,
+.ref-menu-list + .ref-menu-genre {
+  margin-top: 32px;
 }
 
-/* intro: round portrait beside the title */
-.about-intro {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    padding: 8px 0 32px;
-    border-bottom: 1px solid var(--ab-accent);
-}
-.about-avatar { flex: 0 0 var(--ab-avatar); }
-.about .about-avatar-img {
-    display: block;
-    width: var(--ab-avatar);
-    height: var(--ab-avatar) !important;   /* wins over the page-wide img { height: auto !important } */
-    max-width: none;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 4px solid var(--ab-paper);
-    box-shadow: 0 0 0 2px var(--ab-accent), var(--ab-shadow);
-}
-.about-intro-text { min-width: 0; }
-.about-title {
-    margin: 0 0 8px;
-    font-family: var(--brand-font);
-    font-weight: 400;
-    font-size: 2.75rem;
-    line-height: 1.15;
-}
-.about-lede {
-    margin: 0 0 6px;
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.5;
+/* progression <details>: starts collapsed; several can be open at once (no JavaScript) */
+.ref-menu-group {
+  margin: 22px 0 0;
 }
 
-/* sections */
-.about-section { padding-top: 40px; }
-.about-heading {
-    margin: 0 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--ab-accent);
-    font-size: 1.625rem;
-    font-weight: 700;
-    line-height: 1.3;
+/* progression <summary>: the whole heading opens / closes the links; browser marker replaced by the chevron */
+.ref-menu-toggle {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 0 6px 6px 0;
 }
-.about-subheading {
-    margin: 28px 0 12px;
-    color: var(--ab-ink-soft);
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-.about-text { margin: 0 0 16px; }
-.about-text-question { font-weight: 700; }
-.about-emphasis { font-weight: 700; }
-.about-link {
-    color: var(--ab-link);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-.about-link:hover { color: var(--ab-ink); }
-.about-link:focus-visible { border-radius: 4px; box-shadow: 0 0 0 3px var(--ws-focus); }
+.ref-menu-toggle::-webkit-details-marker { display: none; }
+.ref-menu-toggle:focus { outline: none; }
+.ref-menu-toggle:focus-visible { box-shadow: 0 0 0 3px var(--ref-focus); }
 
-.about-pullquote {
-    margin: 24px 0 8px;
-    padding: 4px 0 4px 20px;
-    border-left: 4px solid var(--ab-accent);
-    font-family: var(--accent-font);
-    font-size: 1.75rem;
-    line-height: 1.3;
+/* progression <h3>: a clear break between progressions, at least 44px tall, chevron at the right */
+.ref-menu-progression {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--ww-cf-root);
+  border-radius: 0 6px 6px 0;
+  background: var(--ref-surface-alt);
+  color: var(--ws-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  /* no uppercase: the case of a numeral is its meaning (ii = minor, II = major) */
 }
+.ref-menu-toggle:hover .ref-menu-progression { color: var(--ww-link); }
 
-/* what's in a name: a soft panel */
-.about-section-name .about-text:last-child {
-    padding: 16px 20px;
-    border-radius: var(--ab-radius);
-    background: var(--ab-accent-soft);
+/* chevron: points down when collapsed, up when open */
+.ref-menu-progression::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 4px 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
 }
-
-/* feature lists: an accent bar on each item */
-.about-features {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.about-feature {
-    margin: 0 0 12px;
-    padding: 12px 16px;
-    border-left: 3px solid var(--ab-accent);
-    border-radius: 0 10px 10px 0;
-    background: var(--ab-paper);
-    box-shadow: 0 1px 0 var(--ab-line);
-}
-.about-feature-name { font-weight: 700; }
-
-/* numbered steps: round numbers from a CSS counter */
-.about-steps {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: about-step;
-}
-.about-step {
-    position: relative;
-    margin: 0 0 14px;
-    padding-left: 48px;
-    counter-increment: about-step;
-}
-.about-step::before {
-    content: counter(about-step);
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--ab-accent-soft);
-    border: 1.5px solid var(--ab-accent);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1;
-}
-.about-step-name { font-weight: 700; }
-
-/* FAQ */
-.about-faq { margin: 0; }
-.about-faq-item {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--ab-line);
-}
-.about-faq-item:last-child { border-bottom: 0; }
-.about-question {
-    margin: 0 0 6px;
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.4;
-}
-.about-answer { margin: 0 0 8px; }
-.about-answer:last-child { margin-bottom: 0; }
-
-/* closing */
-.about-closing {
-    margin-top: 48px;
-    padding: 32px 24px;
-    border-top: 1px solid var(--ab-accent);
-    border-bottom: 1px solid var(--ab-accent);
-    text-align: center;
-}
-.about-closing-title {
-    margin: 0 0 12px;
-    font-family: var(--brand-font);
-    font-weight: 400;
-    font-size: 2.5rem;
-    line-height: 1.2;
-}
-.about-closing-text { margin: 0 auto 12px; max-width: 560px; }
-.about-closing-sign {
-    margin: 0;
-    font-family: var(--accent-font);
-    font-size: 1.5rem;
+.ref-menu-group[open] > .ref-menu-toggle .ref-menu-progression::after {
+  margin: 4px 4px 0 0;
+  transform: rotate(-135deg);
 }
 
-/*
- * **************************************************************** THEORY MENU (_includes/theory-menu.html)
- * Links to the /theory/ pages: a card per page (title + one-line summary), two columns where they fit, one on phones.
- * SYNC: one <li> per theory page in the include; update it with every new page (backlog: dynamic menu management).
-*/
-.ww-theory-menu {
-    margin: 24px 0;
-    color: var(--tm-ink);
-    font-weight: 400;
-    text-align: left;
+/* links <ul> */
+.ref-menu-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
 }
-.ww-theory-menu-heading {
-    margin: 0 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--tm-accent);
-    font-size: 1.375rem;
-    font-weight: 700;
-    line-height: 1.3;
+
+/* link <li> */
+.ref-menu-item {
+  margin: 0 0 4px;
 }
-.ww-theory-menu-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+
+/* link <a> */
+.ref-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 0;
+  color: var(--ww-link);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  border-radius: 4px;
 }
-.ww-theory-menu-item { margin: 0; min-width: 0; }
-.ww-theory-menu-link,
-.ww-theory-menu-link:link,
-.ww-theory-menu-link:visited {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    height: 100%;
-    min-height: var(--ws-hit);
-    padding: 12px 16px;
-    border: 1px solid var(--tm-accent);
-    border-left-width: 4px;
-    border-radius: var(--tm-radius);
-    background: var(--tm-paper);
-    color: var(--tm-ink);
-    text-decoration: none;
-    transition: background-color 120ms ease, box-shadow 120ms ease;
-}
-.ww-theory-menu-link:hover {
-    background: var(--tm-hover-bg);
-    color: var(--tm-ink);
-    text-decoration: none;
-}
-/* the global *:focus rule removes outlines: keyboard focus needs its own ring */
-.ww-theory-menu-link:focus-visible { box-shadow: 0 0 0 4px var(--tm-focus); }
-.ww-theory-menu-title {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    line-height: 1.35;
-}
-.ww-theory-menu-link:hover .ww-theory-menu-title { text-decoration: underline; }
-/* the page you're on (aria-current, set by the include) */
-.ww-theory-menu-link[aria-current="page"] {
-    background: var(--tm-hover-bg);
-    border-color: var(--tm-ink);
-}
-.ww-theory-menu-summary {
-    color: var(--tm-ink-soft);
-    font-size: 0.875rem;
-    line-height: 1.45;
-}
+.ref-menu-link:hover { color: var(--ww-link); text-decoration: underline; }
+.ref-menu-link:focus-visible { box-shadow: 0 0 0 3px var(--ref-focus); }
 
 /* BREAKPOINTS */
 /* Mobile: the header keeps only its 1st column (logo / title); the 2nd and 3rd columns are hidden.
@@ -1264,11 +781,6 @@ img:not(.header img) {
     .header .top-right { display: none; }
     /* the logo / title column is the only one left: give it the full width instead of a third */
     .header .top-left { flex: 0 0 100%; max-width: 100%; }
-    .ws-dialog { margin-left: auto; margin-right: auto; }
-    /* about: portrait above the title, centred */
-    :root { --ab-avatar: 128px; }
-    .about-intro { flex-direction: column; text-align: center; gap: 20px; }
-    .about-title { font-size: 2.25rem; }
     /* theory menu: one column */
     .ww-theory-menu-list { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1295,27 +807,23 @@ img:not(.header img) {
        so the logo stays round (height alone left it 90 x 64, an oval). */
     .header .feature-img { width: 64px; height: 64px; max-height: 64px; }
     .header { margin-left: 0; margin-right: 0; }
-    :root { --ws-qr-max: 100%; }
-    .ws-dialog { max-width: none; margin: 12px; }
-    .ws-header { padding: 16px 8px 0 20px; }
-    .ws-title { font-size: 1.75rem; }
-    .ws-body { padding: 8px 20px 20px; }
-    .ws-link { flex-wrap: wrap; }
-    .ws-input.form-control { flex: 1 1 100%; }
-    .ws-copy { flex: 1 1 100%; }
-    #no-script,
-    .no-script { padding: 14px 14px 14px 14px; font-size: 15px; }
-    :root { --ab-avatar: 112px; }
-    .about { font-size: 1rem; }
-    .about-title { font-size: 2rem; }
-    .about-lede { font-size: 1.125rem; }
-    .about-heading { font-size: 1.375rem; }
-    .about-pullquote { font-size: 1.5rem; }
-    .about-closing { padding: 24px 8px; }
-    .about-closing-title { font-size: 2rem; }
 }
 
-/* touch screens: 16px text in the share link field (phones zoom in on smaller text fields) */
+/* touch screens: menu links at least 44px tall */
 @media (hover: none) and (pointer: coarse) {
-    .ws-input.form-control { font-size: 16px; }
+  .ref-menu-link { min-height: 44px; }
+}
+
+/* menu column lines: no line on the first column of each row (1 per row < 576, 2 from 576, 3 from 768, 6 from 1200) */
+@media (max-width: 575.98px) {
+  .ref-menu-col { border-left: none; }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .ref-menu-col:nth-child(2n+1) { border-left: none; }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .ref-menu-col:nth-child(3n+1) { border-left: none; }
+}
+@media (min-width: 1200px) {
+  .ref-menu-col:first-child { border-left: none; }
 }

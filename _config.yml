@@ -18,7 +18,6 @@ defaults:
       quip: Your songs are bird seed for your flock
       logo_url: https://avatars.githubusercontent.com/u/337726381
       style_css: /www/css/www.css
-      site_js: /www/js/dashboard.js
       branding_ico: /www/img/branding/brand.ico
       og_image: /www/img/branding/og-image.png
       g_analytics_id: G-SWHXT0HQYV
@@ -31,3 +30,35 @@ defaults:
       - DATA/guitar
       - DATA/piano
       - www/
+
+  ##
+  ## Site areas. www.css is on every page; area_css lists the extra files in www/css/ that an area needs.
+  ## Only the interactive page loads the app's JavaScript (site_js).
+  ##
+  -
+    scope:
+      path: "index.html"
+    values:
+      site_js: /www/js/dashboard.js
+      area_css: [piano, piano-chords, circle-o-5ths, guitar, guitar-chords, share, static]
+  -
+    scope:
+      path: "_posts"
+    values:
+      site_js: /www/js/dashboard.js
+      area_css: [piano, piano-chords, circle-o-5ths, guitar, guitar-chords, share, static]
+  -
+    scope:
+      path: "progressions"
+    values:
+      area_css: [reference]
+  -
+    scope:
+      path: "theory"
+    values:
+      area_css: [theory]
+  -
+    scope:
+      path: "about"
+    values:
+      area_css: [about]

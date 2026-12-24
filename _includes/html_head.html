@@ -54,14 +54,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Indie+Flower&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ page.style_css }}">
-    <link rel="stylesheet" href="/www/css/reference.css">
-    <link rel="stylesheet" href="/www/css/piano.css">
-    <link rel="stylesheet" href="/www/css/piano-chords.css">
-    <link rel="stylesheet" href="/www/css/circle-o-5ths.css">
-    <link rel="stylesheet" href="/www/css/guitar.css">
-    <link rel="stylesheet" href="/www/css/guitar-chords.css">
-    <link rel="stylesheet" href="/www/css/theory.css">
+    {%- comment -%}
+         www.css: every page. page.area_css (_config.yml): the files of this site area only.
+         ?v= changes on each build, so a browser never pairs new pages with old cached styles.
+    {%- endcomment -%}
+    {%- assign css_v = site.time | date: "%Y%m%d%H%M%S" %}
+    <link rel="stylesheet" href="{{ page.style_css }}?v={{ css_v }}">
+    {%- for area in page.area_css %}
+    <link rel="stylesheet" href="/www/css/{{ area }}.css?v={{ css_v }}">
+    {%- endfor %}
 
     <title>
     {% if page.title %}{{ page.title }}{% else %}{{ page.entity }} - {{ page.subtitle }}{% endif %}

@@ -4,10 +4,6 @@
    ========================================================================== */
 
 :root {
-  --gd-line: #8a8a92;            /* strings + frets */
-  --gd-nut: #1d1d1f;
-  --gd-label: #6b6b70;           /* "5fr", muted × */
-  --gd-barre: rgba(29, 29, 31, 0.18);
   --gd-root-ring: #ffffff;
   --gd-focus: #3d7be8;
   --gd-max: 190px;               /* diagram width in cards and chord panels */
@@ -45,11 +41,11 @@
 
 .gd-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .gd-fret,
-.gd-string { stroke: var(--gd-line); stroke-width: 1.4; }
-.gd-nut { fill: var(--gd-nut); }
-.gd-base { fill: var(--gd-label); font-size: 11px; font-weight: 700; }
-.gd-mute { fill: var(--gd-label); font-size: 15px; font-weight: 700; }
-.gd-barre { fill: var(--gd-barre); }
+.gd-string { stroke: var(--ww-gd-line); stroke-width: 1.4; }
+.gd-nut { fill: var(--ww-gd-nut); }
+.gd-base { fill: var(--ww-gd-label); font-size: 11px; font-weight: 700; }
+.gd-mute { fill: var(--ww-gd-label); font-size: 15px; font-weight: 700; }
+.gd-barre { fill: var(--ww-gd-barre); }
 .gd-dot-c { stroke: rgba(0, 0, 0, 0.25); stroke-width: 1; }
 .gd-dot-t { font-weight: 700; pointer-events: none; }
 /* chord root: white ring with a dark outline, like the fretboard and the piano */
@@ -58,7 +54,7 @@
 .gd-none {
   margin: 12px 0 0;
   font-size: 13px;
-  color: var(--gd-label);
+  color: var(--ww-gd-label);
 }
 
 /* --- voicing browser: diagram · voicing row (.cd-octaves, as on the piano) · 1 —●— N slider ---------- */
@@ -232,4 +228,3 @@
   .gv-slider .gv-end:last-child { grid-area: last; }
   .gv-end { position: relative; margin-top: -22px; padding-top: 2px; }   /* tucked under the rail's ends */
 }
-
